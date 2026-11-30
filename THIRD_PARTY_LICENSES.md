@@ -18,5 +18,5 @@ notices and source obligations before distributing a release artifact.
 
 Renovate and zvec-grep were design references, not framework dependencies. No
 upstream implementation was copied or bundled in the planner upgrade. There
-is no runtime or Rust crate dependency on CodeForge Engine; its existing CI
-Regression Gate is an external development check.
+is no runtime or Rust crate dependency on CodeForge Engine. Its former external
+CI integration has been retired.

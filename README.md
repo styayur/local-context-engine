@@ -110,7 +110,7 @@ npm run typecheck
 npm run build
 ```
 
-The [CI workflow](.github/workflows/ci.yml) runs Rust and desktop checks on Windows, including `cargo check -p local-context-engine-desktop` from the repository root. [CodeForge regression](.github/workflows/codeforge-regression.yml) is an external development gate, not a runtime or Rust crate dependency. See [documentation checks](docs/DOCUMENTATION_CHECKS.md) for Markdown and link validation.
+The [CI workflow](.github/workflows/ci.yml) runs Rust and desktop checks on Windows, including `cargo check -p local-context-engine-desktop` from the repository root. See [documentation checks](docs/DOCUMENTATION_CHECKS.md) for Markdown and link validation.
 
 ## Known Limitations
 

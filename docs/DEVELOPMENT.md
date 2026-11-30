@@ -25,9 +25,8 @@ npm run tauri:build
 Workspace output is under `target/release/`, including CLI, MCP and optional
 index-service binaries. Installer output is under `target/release/bundle/`.
 Default Cargo members keep the desktop dependency stack out of ordinary tests;
-the existing desktop CI checks its crate separately. CI also runs CodeForge
-Regression Gate. That external **development check** is not a runtime/crate
-dependency between the projects and does not relax search tests.
+the existing desktop CI checks its crate separately. Native CI and search tests
+remain required. CodeForge automation has been retired.
 
 ## Documentation and contribution
 
