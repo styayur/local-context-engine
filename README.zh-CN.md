@@ -110,7 +110,7 @@ npm run typecheck
 npm run build
 ```
 
-[CI 工作流](.github/workflows/ci.yml)在 Windows 上执行 Rust 与桌面检查，包括在仓库根目录执行 `cargo check -p local-context-engine-desktop`。[CodeForge regression](.github/workflows/codeforge-regression.yml)是外部开发门禁，不是运行时或 Rust crate 依赖。Markdown 与链接检查见[文档检查](docs/DOCUMENTATION_CHECKS.md)。
+[CI 工作流](.github/workflows/ci.yml)在 Windows 上执行 Rust 与桌面检查，包括在仓库根目录执行 `cargo check -p local-context-engine-desktop`。Markdown 与链接检查见[文档检查](docs/DOCUMENTATION_CHECKS.md)。
 
 ## 已知限制
 
