@@ -39,17 +39,18 @@
     "@typescript/native": "npm:typescript@~7.0.2"
   },
   "overrides": {
+    "cross-spawn": "7.1.2",
     "eslint": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.8"
     },
     "@eslint/config-array": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.8"
     },
     "@eslint/eslintrc": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.8"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.8"
     }
   }
 }
