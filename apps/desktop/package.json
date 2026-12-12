@@ -41,16 +41,16 @@
   "overrides": {
     "cross-spawn": "7.1.2",
     "eslint": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.12"
     },
     "@eslint/config-array": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.12"
     },
     "@eslint/eslintrc": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.12"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.12"
     }
   }
 }
