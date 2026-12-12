@@ -22,7 +22,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # originally v7, v7.0.1
         with:
           ref: ${{ inputs.version && format('refs/tags/{0}', inputs.version) || github.sha }}
           persist-credentials: false
@@ -33,13 +33,13 @@ jobs:
           toolchain: stable
           components: rustfmt, clippy
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # originally v7, v7.2.0
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: apps/desktop/package-lock.json
 
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # originally v2, v2.9.3
         with:
           workspaces: ". -> target"
 
@@ -109,7 +109,7 @@ jobs:
           } | ConvertTo-Json -Compress | Set-Content -Encoding utf8NoBOM release-identity.json
           "source=$source" >> $env:GITHUB_OUTPUT
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # originally v7, v7.0.2
         with:
           name: qualified-release-${{ github.run_attempt }}
           path: |
@@ -125,7 +125,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # originally v7, v7.0.0
         with:
           name: qualified-release-${{ github.run_attempt }}
           path: handoff
