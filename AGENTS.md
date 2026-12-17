@@ -38,6 +38,7 @@ npm run build --prefix apps/desktop
 - Rust workspace commands are only valid where the relevant targets exist.
 
 Authoritative CI entrypoints:
+
 - `.github/workflows/ci.yml` — CI
 - `.github/workflows/release.yml` — Release Windows build
 
@@ -52,3 +53,7 @@ Platform-specific, real-device, signing, paid-provider and Windows-native tests 
 ## Retired CodeForge integration
 
 CodeForge integration is retired across active repositories. Do not add CodeForge PR, main-branch or release checks, required statuses, or automation dependencies. Preserve native CI, tests, security checks, branch protection and release verification. Historical evidence and the CodeForge Engine product remain available.
+
+## Documentation maintenance
+
+Update the existing guide first. Check commands and limitations against the implementation and distinguish published builds from work on main. Keep English and Chinese entry points consistent. Link to the canonical architecture guide and release history. Keep work logs, agent handoffs and historical checklists out of the README. Preserve unique evidence and verify links and automation before removing a document.
