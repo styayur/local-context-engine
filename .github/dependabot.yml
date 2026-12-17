@@ -14,6 +14,10 @@ updates:
       timezone: Asia/Singapore
     open-pull-requests-limit: 3
     groups:
+      tauri-cargo:
+        applies-to: version-updates
+        patterns: ["tauri*"]
+        update-types: ["patch"]
       rust-patches:
         patterns:
           - "*"
@@ -31,6 +35,10 @@ updates:
       timezone: Asia/Singapore
     open-pull-requests-limit: 3
     groups:
+      tauri-npm:
+        applies-to: version-updates
+        patterns: ["@tauri-apps/*"]
+        update-types: ["patch"]
       desktop-patches:
         patterns:
           - "*"

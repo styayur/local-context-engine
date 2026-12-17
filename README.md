@@ -114,7 +114,7 @@ The [CI workflow](.github/workflows/ci.yml) runs Rust and desktop checks on Wind
 
 ## Known Limitations
 
-- Windows is the supported runtime backend; Linux runtime support is not provided. Cargo declares Rust 1.82, but CI tests current stable rather than that minimum.
+- Windows is the supported runtime backend; Linux runtime support is not provided. The desktop crate requires Rust 1.92 for Tauri 2.13. The remaining workspace declares Rust 1.82, but CI tests current stable rather than that minimum.
 - File search indexes names, paths and metadata, not file contents. Full-text search, semantic retrieval and model-backed query compilation are future work, not current capabilities.
 - The elevated MFT/USN service and desktop need validation across machines. Earlier blank-WebView behavior is not resolved by a successful build alone. Service ACLs, journal rollover, fallback and uninstall need deployment acceptance.
 - Cached paths, metadata, settings and optional usage history are sensitive local data. The elevated service can reveal filenames that a normal directory walk cannot list; it does not grant file-content access. Read [Security](docs/SECURITY.md) before enabling it on a shared machine.
