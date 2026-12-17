@@ -4,34 +4,14 @@
 
 [English](README.md) · [下载 v0.2.0](https://github.com/styayur/local-context-engine/releases/tag/v0.2.0) · [文档目录](docs/README.md)
 
-**阶段：Alpha。** 已实现流程有回归覆盖；独立用户的安装、升级和持续使用验证仍待完成。本指南介绍当前源码。最新正式发布为 v0.2.0，v1.0.0 说明仍属未发布候选，不表示已有对应安装包或兼容性保证。
+**Alpha 阶段。** Windows 正式版为 v0.2.0，v1.0.0 候选版尚未发布。主分支可能包含后续改动。独立安装、升级和长期使用仍需验证。
 
-当前 Rust workspace、桌面包和安装程序配置均声明 0.2.0。版本号与 Release 相同，不代表默认分支的所有改动已进入发布程序。
-
-## 功能
-
-- 通过显式 DSL 或中英文规则式查询编译搜索本地文件名、路径与元数据，日常搜索不需要账户、模型服务或网络。
-- 同一服务查询文件/目录、应用、进程、服务和窗口，并展示排序解释、Provider 健康状态和索引信息。
-- 提供 CLI、桌面外壳和本地 stdio MCP 适配器。可选的特权 NTFS MFT/USN 服务独立于非特权扫描后端。
-- 文件查询先通过加速索引缩小候选，再精确验证；宽泛查询仍可能扫描。确定性排序要求查询、快照、设置与使用记录一致。
-
-```text
-CLI / Desktop / MCP → SearchService → Providers
-                                      ├─ 文件：Planner → 加速索引 → 验证
-                                      └─ 应用 / 进程 / 服务 / 窗口
-                                  → 排序与解释
-```
-
-Planner 属于文件 Provider，不是每个 Provider 的公共步骤。详见[架构](docs/ARCHITECTURE.md)和[查询引擎](docs/QUERY_ENGINE.md)。已有[性能报告](docs/BENCHMARKS.md)记录合成数据测量及其限制，不提供延迟保证。
-
-## 安装 / 快速开始
-
-### 已发布 Windows 软件包
+## 在 Windows 上搜索
 
 下载 [Windows x64 便携 ZIP](https://github.com/styayur/local-context-engine/releases/download/v0.2.0/local-context-engine-windows-x64-v0.2.0.zip)或[桌面安装程序](https://github.com/styayur/local-context-engine/releases/download/v0.2.0/local-context-engine-desktop-v0.2.0-setup.exe)，对照 [SHA256SUMS.txt](https://github.com/styayur/local-context-engine/releases/download/v0.2.0/SHA256SUMS.txt) 校验：
 
 ```powershell
-Get-FileHash <downloaded-file> -Algorithm SHA256
+Get-FileHash .\local-context-engine-windows-x64-v0.2.0.zip -Algorithm SHA256
 ```
 
 首次文件搜索前，请检查[索引范围](docs/INDEXING.md)：`indexedDrives` 为空时，会在条目上限内选择所有固定本地卷。`path:` 仅筛选结果，不限制采集。关闭客户端后，在 `%LOCALAPPDATA%\LocalContextEngine\settings.json` 选择盘符。如果文件不存在，创建该目录和 UTF-8 JSON 文件；下例仅选择 C 盘。已有文件只修改 `indexedDrives`，保留其他设置：
@@ -57,7 +37,7 @@ Get-FileHash <downloaded-file> -Algorithm SHA256
 
 使用桌面包时，运行安装程序，再启动 **Local Context Engine**。它需要 WebView2，并应在实际 Windows 环境验收；构建成功不能证明窗口正常渲染或搜索可用。
 
-### 构建当前源码
+## 构建当前源码
 
 使用 Windows x64、当前稳定版 Rust MSVC 工具链和 Visual Studio C++ Build Tools。桌面开发还需要 Node.js 22（CI 版本）、npm 和 WebView2。
 
@@ -72,7 +52,7 @@ cargo build --release --locked
 
 从源码启动桌面：在 `apps/desktop` 先运行 `npm ci`，再运行 `npm run tauri:dev`；Tauri 会打开原生窗口并启动开发服务器。
 
-### 连接 MCP 客户端
+## 连接 MCP 客户端
 
 构建后，`target/release/localsearch-mcp.exe` 通过本地 stdio 提供 MCP。在客户端配置中，将示例路径替换为程序的绝对路径：
 
@@ -88,29 +68,7 @@ cargo build --release --locked
 
 `search_system`、`compile_query` 等工具见 [MCP 工具与协议示例](docs/MCP.md)。搜索本身在本地执行，但 MCP 客户端或模型可能按自身隐私设置将结果发往其他服务。
 
-## 测试 / CI / 平台支持
-
-[![CI](https://github.com/styayur/local-context-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/styayur/local-context-engine/actions/workflows/ci.yml)
-
-在 Windows 的仓库根目录运行：
-
-```powershell
-cargo fmt --all -- --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo test
-cargo build --release --locked
-```
-
-桌面检查在 `apps/desktop` 运行：
-
-```sh
-npm ci
-npm run lint
-npm run typecheck
-npm run build
-```
-
-[CI 工作流](.github/workflows/ci.yml)在 Windows 上执行 Rust 与桌面检查，包括在仓库根目录执行 `cargo check -p local-context-engine-desktop`。Markdown 与链接检查见[文档检查](docs/DOCUMENTATION_CHECKS.md)。
+支持 [DSL](docs/DSL.md) 和基于规则的中英文查询，无需账号或模型服务。[文件查询规划器](docs/QUERY_ENGINE.md)先缩小候选范围再核验，宽泛查询仍可能扫描。参见[架构](docs/ARCHITECTURE.md)和[合成数据测试](docs/BENCHMARKS.md)。
 
 ## 已知限制
 
@@ -119,9 +77,7 @@ npm run build
 - 特权 MFT/USN 服务与桌面需跨机器验收。此前出现的 WebView 空白不能仅凭构建成功视为已解决。服务 ACL、日志回卷、回退与卸载仍需部署验收。
 - 路径缓存、元数据、设置和可选使用记录是敏感本地数据。特权服务可能显示普通目录遍历无法列出的文件名，但不授予文件内容读取权限；在共享机器启用前阅读[安全说明](docs/SECURITY.md)。
 
-## 路线图
-
-发布 v1.0 前需一并更新各软件包版本、验证 Rust 最低版本，并完成全新安装、桌面渲染与服务验收。之后可改善元数据完整性和应用发现；语义或全文扩展必须显式选择启用。[路线图](docs/ROADMAP.md)与[发布准备](docs/RELEASE_PREPARATION.md)区分已实现流程、实验性部署路径和未来工作。
+[Windows CI](.github/workflows/ci.yml) · [文档检查](docs/DOCUMENTATION_CHECKS.md) · [发布准备](docs/RELEASE_PREPARATION.md)
 
 ## 贡献
 
