@@ -947,6 +947,9 @@ impl<'a> PreparedQuery<'a> {
                 .tokens
                 .iter()
                 .all(|token| contains_ignore_case(name, token));
+            if !all_in_name && self.tokens.len() == 1 {
+                return false;
+            }
             if !all_in_name {
                 // A path hit is worth rebuilding the string, but only when the
                 // name matched at least one token: otherwise a one million
@@ -992,12 +995,12 @@ fn cheap_filters_ok(
     for filter in &query.filters {
         let ok = match filter {
             Filter::Extension(wanted) => {
-                let wanted = wanted.trim_start_matches('.').to_ascii_lowercase();
+                let wanted = wanted.trim_start_matches('.');
                 wanted.is_empty()
                     || (!record.is_directory()
                         && store
                             .extension(index)
-                            .is_some_and(|ext| ext.eq_ignore_ascii_case(&wanted)))
+                            .is_some_and(|ext| ext.eq_ignore_ascii_case(wanted)))
             }
             Filter::Drive(letter) => {
                 record.drive != 0 && char::from(record.drive) == letter.to_ascii_uppercase()
@@ -1251,21 +1254,21 @@ mod tests {
         tree.write("persisted.txt", b"x").unwrap();
         let label = format!("test-cache-{}", std::process::id());
 
-        {
-            let config = IndexConfig {
-                volumes: vec![VolumeSpec::synthetic(
-                    tree.root().to_string_lossy().to_string(),
-                    'C',
-                    true,
-                )],
-                ..IndexConfig::default()
-            };
-            FileProvider::new(config, IndexBackend::Scan, label.clone())
-                .rebuild()
-                .unwrap();
-        }
+        let config = IndexConfig {
+            volumes: vec![VolumeSpec::synthetic(
+                tree.root().to_string_lossy().to_string(),
+                'C',
+                true,
+            )],
+            ..IndexConfig::default()
+        };
+        FileProvider::new(config.clone(), IndexBackend::Scan, label.clone())
+            .rebuild()
+            .unwrap();
 
-        let reopened = FileProvider::new(IndexConfig::default(), IndexBackend::Scan, label.clone());
+        let foreign = FileProvider::new(config.clone(), IndexBackend::MftUsn, label.clone());
+        assert!(!foreign.is_ready(), "never cross backend boundaries");
+        let reopened = FileProvider::new(config, IndexBackend::Scan, label.clone());
         assert!(reopened.is_ready(), "the cache should have been loaded");
         assert_eq!(
             reopened

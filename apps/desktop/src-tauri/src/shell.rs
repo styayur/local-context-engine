@@ -13,7 +13,7 @@ use serde::Serialize;
 use tauri::{Manager, State};
 use windows_files::IndexReport;
 
-mod shortcuts;
+use crate::shortcuts;
 
 /// Shared application state.
 pub struct AppState {

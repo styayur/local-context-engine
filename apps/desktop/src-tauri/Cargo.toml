@@ -8,11 +8,6 @@ license.workspace = true
 repository.workspace = true
 publish = false
 
-[lib]
-name = "anamaaura_desktop_lib"
-# Windows ships one executable. There is no public DLL interface.
-crate-type = ["rlib"]
-
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
