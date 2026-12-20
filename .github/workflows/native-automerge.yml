@@ -24,7 +24,6 @@ jobs:
       - name: Read Dependabot metadata
         id: meta
         if: github.event.pull_request.user.id == 49699333
-        continue-on-error: true
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
         with:
           github-token: ${{ github.token }}
@@ -33,6 +32,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           AUTHOR_ID: ${{ github.event.pull_request.user.id }}
           AUTHOR_LOGIN: ${{ github.event.pull_request.user.login }}
@@ -75,45 +75,70 @@ jobs:
           base_repo = os.environ["BASE_REPO"]
           draft = os.environ["DRAFT"].lower() == "true"
           update_types = [part.strip() for part in os.environ.get("UPDATE_TYPE", "").split(",") if part.strip()]
-          files = [
-              line.strip()
-              for line in gh(["api", "--paginate", f"repos/{base_repo}/pulls/{os.environ['PR_NUMBER']}/files", "--jq", ".[] | .filename, (.previous_filename // empty)"]).splitlines()
-              if line.strip()
-          ]
-          reason = "external_or_untrusted"
-          enable = False
-          if draft:
-              reason = "draft"
-          elif head_repo != base_repo:
-              reason = "fork_or_unknown_head"
-          elif any(sensitive(path) for path in files):
-              reason = "trust_root"
-          elif author_id == OWNER_ID and author_login == OWNER_LOGIN:
-              enable = True
-              reason = "owner"
-          elif author_id == DEPENDABOT_ID and author_login == DEPENDABOT_LOGIN:
-              if not update_types:
-                  reason = "dependabot_metadata_missing"
-              elif all(kind in ALLOWED for kind in update_types):
+
+          if os.environ["BASE_REF"] != "main":
+              print("Target is outside the protected default branch")
+              sys.exit(0)
+          number = os.environ["PR_NUMBER"]
+          expected = os.environ["HEAD_SHA"]
+          endpoint = f"repos/{base_repo}/pulls/{number}"
+
+          def current():
+              pr = json.loads(gh(["api", endpoint]))
+              if pr["state"] != "open" or pr["draft"] or pr["auto_merge"] is not None:
+                  print("Closed, draft or already enabled")
+                  sys.exit(0)
+              if pr["head"]["sha"] != expected:
+                  print("Superseded. synchronize must evaluate the new SHA with fresh metadata.")
+                  sys.exit(0)
+              if (not pr["head"]["repo"] or pr["head"]["repo"]["full_name"] != base_repo
+                      or pr["base"]["ref"] != os.environ["BASE_REF"]
+                      or pr["user"]["id"] != author_id or pr["user"]["login"] != author_login):
+                  print("Identity or target changed")
+                  sys.exit(0)
+              return pr["changed_files"], pr["base"]["sha"]
+
+          for attempt in range(2):
+              snapshot = current()
+              pages = json.loads(gh(["api", "--paginate", "--slurp", endpoint + "/files?per_page=100"]))
+              changes = [change for page in pages for change in page]
+              if not changes or len(changes) != snapshot[0] or len({c["filename"] for c in changes}) != len(changes):
+                  sys.exit("Incomplete file evidence")
+              if any(c.get("status") == "renamed" and not c.get("previous_filename") for c in changes):
+                  sys.exit("Missing rename evidence")
+              files = [c["filename"] for c in changes] + [c["previous_filename"] for c in changes if c.get("previous_filename")]
+              reason = "external_or_untrusted"
+              enable = False
+              if draft:
+                  reason = "draft"
+              elif head_repo != base_repo:
+                  reason = "fork_or_unknown_head"
+              elif any(sensitive(path) for path in files):
+                  reason = "trust_root"
+              elif author_id == OWNER_ID and author_login == OWNER_LOGIN:
                   enable = True
-                  reason = "dependabot_patch_or_minor"
-              else:
-                  reason = "dependabot_not_patch_or_minor"
-          print(json.dumps({"enable": enable, "reason": reason, "files": len(files), "update_types": update_types}))
-          if not enable:
-              raise SystemExit(0)
-          view = json.loads(gh(["pr", "view", os.environ["PR_NUMBER"], "--repo", base_repo, "--json", "autoMergeRequest,state"]))
-          if view.get("state") != "OPEN":
-              print("pull request is not open")
-              raise SystemExit(0)
-          if view.get("autoMergeRequest"):
-              print("auto-merge already enabled")
-              raise SystemExit(0)
-          gh([
-              "pr", "merge", os.environ["PR_NUMBER"],
-              "--repo", base_repo,
-              "--squash",
-              "--auto",
-              "--match-head-commit", os.environ["HEAD_SHA"],
-          ])
+                  reason = "owner"
+              elif author_id == DEPENDABOT_ID and author_login == DEPENDABOT_LOGIN:
+                  if not update_types:
+                      reason = "dependabot_metadata_missing"
+                  elif all(kind in ALLOWED for kind in update_types):
+                      enable = True
+                      reason = "dependabot_patch_or_minor"
+                  else:
+                      reason = "dependabot_not_patch_or_minor"
+              print(json.dumps({"enable": enable, "reason": reason, "files": len(files), "update_types": update_types}))
+              if not enable:
+                  raise SystemExit(0)
+              if current() != snapshot:
+                  continue
+              result = subprocess.run(["gh", "pr", "merge", number, "--repo", base_repo, "--squash",
+                                       "--auto", "--match-head-commit", expected], capture_output=True, text=True)
+              if not result.returncode:
+                  break
+              if "expected head oid does not match the current head oid" not in result.stderr.lower():
+                  sys.stderr.write(result.stderr)
+                  sys.exit(result.returncode)
+              current()
+          else:
+              sys.exit("Repeated PR changes or head mismatch")
           PY
