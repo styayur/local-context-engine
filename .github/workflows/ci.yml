@@ -33,6 +33,18 @@ jobs:
         with:
           workspaces: ". -> target"
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # originally v7, v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+
+      - name: Build embedded desktop assets for workspace tests
+        run: |
+          npm ci --prefix apps/desktop
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run build --prefix apps/desktop
+
       - name: Formatting
         run: cargo fmt --all -- --check
 

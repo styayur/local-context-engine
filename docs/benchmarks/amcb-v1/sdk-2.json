@@ -1,0 +1,286 @@
+{
+  "revision": "c76177400766dfa681d12c0d002f2c954fc5b743",
+  "sdk": "1.32.3",
+  "results": [
+    {
+      "server": "AnamaAura",
+      "file": "demo00.rs",
+      "hit": true,
+      "ms": 2.2489000000000487,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo01.rs",
+      "hit": true,
+      "ms": 1.267599999999959,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo02.rs",
+      "hit": true,
+      "ms": 1.0716999999999643,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo03.rs",
+      "hit": true,
+      "ms": 1.967200000000048,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo04.rs",
+      "hit": true,
+      "ms": 1.27049999999997,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo05.rs",
+      "hit": true,
+      "ms": 2.025000000000034,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo06.rs",
+      "hit": true,
+      "ms": 1.380299999999977,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo07.rs",
+      "hit": true,
+      "ms": 1.9115999999999644,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo08.rs",
+      "hit": true,
+      "ms": 1.398300000000006,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo09.rs",
+      "hit": true,
+      "ms": 1.2059000000000424,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo10.rs",
+      "hit": true,
+      "ms": 1.6152999999999906,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo11.rs",
+      "hit": true,
+      "ms": 1.276200000000017,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo12.rs",
+      "hit": true,
+      "ms": 1.247700000000009,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo13.rs",
+      "hit": true,
+      "ms": 1.0314000000000192,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo14.rs",
+      "hit": true,
+      "ms": 0.9866000000000099,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo15.rs",
+      "hit": true,
+      "ms": 1.1772000000000276,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo16.rs",
+      "hit": true,
+      "ms": 1.1665000000000418,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo17.rs",
+      "hit": true,
+      "ms": 1.1364000000000374,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo18.rs",
+      "hit": true,
+      "ms": 1.1196999999999662,
+      "bytes": 1324
+    },
+    {
+      "server": "AnamaAura",
+      "file": "demo19.rs",
+      "hit": true,
+      "ms": 1.0923999999999978,
+      "bytes": 1324
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo00.rs",
+      "hit": true,
+      "ms": 19.35559999999998,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo01.rs",
+      "hit": true,
+      "ms": 7.926799999999957,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo02.rs",
+      "hit": true,
+      "ms": 13.868100000000027,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo03.rs",
+      "hit": true,
+      "ms": 11.030100000000061,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo04.rs",
+      "hit": true,
+      "ms": 11.484199999999987,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo05.rs",
+      "hit": true,
+      "ms": 7.322200000000066,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo06.rs",
+      "hit": true,
+      "ms": 7.664800000000014,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo07.rs",
+      "hit": true,
+      "ms": 28.147299999999973,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo08.rs",
+      "hit": true,
+      "ms": 8.491899999999987,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo09.rs",
+      "hit": true,
+      "ms": 18.034200000000055,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo10.rs",
+      "hit": true,
+      "ms": 9.729499999999916,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo11.rs",
+      "hit": true,
+      "ms": 7.848299999999995,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo12.rs",
+      "hit": true,
+      "ms": 9.151100000000042,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo13.rs",
+      "hit": true,
+      "ms": 33.37419999999997,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo14.rs",
+      "hit": true,
+      "ms": 8.827999999999975,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo15.rs",
+      "hit": true,
+      "ms": 10.29379999999992,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo16.rs",
+      "hit": true,
+      "ms": 7.74590000000012,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo17.rs",
+      "hit": true,
+      "ms": 8.424400000000105,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo18.rs",
+      "hit": true,
+      "ms": 9.512199999999893,
+      "bytes": 170
+    },
+    {
+      "server": "Filesystem MCP 1.0.0",
+      "file": "demo19.rs",
+      "hit": true,
+      "ms": 7.577099999999973,
+      "bytes": 170
+    }
+  ]
+}

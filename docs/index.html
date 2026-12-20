@@ -19,7 +19,7 @@ pre{background:#ecf2ec;padding:20px;color:#164839;border-radius:8px;overflow:aut
 main div{min-width:0}.cta{color:white;background:#175842;text-decoration:none;padding:11px 18px;border-radius:6px}
 .links{margin-top:26px}svg{position:absolute;z-index:-1;width:42%;right:1%;top:9%}
 html[lang=en] [lang=zh],html[lang=zh] [lang=en]{display:none}
-@media(max-width:760px){section{display:block}svg{opacity:.17;width:60%}nav{gap:12px}}
+@media(max-width:760px){section{display:block}svg{opacity:.17;width:60%}nav{gap:10px;font-size:14px}nav b{font-size:17px}button{padding:6px 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px}header{padding:7vh 0}}
 </style>
 <nav><b>AnamaAura</b><a href="https://github.com/styayur/AnamaAura">GitHub</a><a href="#mcp">MCP</a><button type="button" onclick="document.documentElement.lang=document.documentElement.lang==='en'?'zh':'en'">中 / EN</button></nav>
 <header>
@@ -51,14 +51,14 @@ cargo build --release --locked
 <section><h2>03　<span lang="en">Architecture</span><span lang="zh">架构</span></h2><div>
 <p lang="en">Native Windows providers feed a typed entity graph. The query planner verifies metadata candidates. Text retrieval uses an in-memory index, with no remote model. Inferred toolchains are labeled.</p>
 <p lang="zh">原生 Windows 提供器连接类型化实体图。查询规划器核验元数据候选，文本检索使用内存索引，工具链推断有标记。无需远程模型。</p>
-<a href="https://github.com/styayur/AnamaAura/blob/main/docs/ARCHITECTURE.md">Architecture ↗</a></div></section>
+<a href="https://github.com/styayur/AnamaAura/blob/main/docs/ARCHITECTURE.md"><span lang="en">Architecture</span><span lang="zh">架构说明</span> ↗</a></div></section>
 <section><h2>04　AMCB</h2><div>
 <p lang="en">Run the 100 synthetic retrieval tasks. Keep planner latency, end-to-end tool time and agent quality separate. Semantic retrieval remains experimental research.</p>
 <p lang="zh">可复现 100 个合成检索任务。规划器延迟、端到端工具耗时和智能体任务质量分别报告。语义检索仍在实验研究中。</p>
-<a href="https://github.com/styayur/AnamaAura/blob/main/docs/BENCHMARKS.md">Benchmarks ↗</a></div></section>
+<a href="https://github.com/styayur/AnamaAura/blob/main/docs/BENCHMARKS.md"><span lang="en">Benchmarks</span><span lang="zh">基准测试</span> ↗</a></div></section>
 <section><h2>05　<span lang="en">Privacy</span><span lang="zh">隐私</span></h2><div>
 <p lang="en">In v0.3 source, empty scope disables file indexing. Only authorize folders safe for your client to read. Clients can transmit snippets. Elevated MFT indexing can expose restricted filenames.</p>
 <p lang="zh">v0.3 源码中空范围关闭文件索引。仅授权允许客户端读取的目录。客户端可能转发片段，提权 MFT 索引可能暴露受限文件名。</p>
-<a href="https://github.com/styayur/AnamaAura/blob/main/docs/SECURITY.md">Security ↗</a></div></section>
+<a href="https://github.com/styayur/AnamaAura/blob/main/docs/SECURITY.md"><span lang="en">Security</span><span lang="zh">安全说明</span> ↗</a></div></section>
 </main><footer>AnamaAura · MPL-2.0</footer>
 </html>

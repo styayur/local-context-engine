@@ -1,0 +1,9 @@
+query,mean_ms,p95_ms,candidates,results,correct
+zzqxjw-nothing-matches,0.001992,0.002500,0,0,true
+ext:pdf re,11.459565,14.494700,69730,10445,true
+ext:pdf report,25.454260,31.599300,69730,3441,true
+ext:pdf path:projects,0.001693,0.001900,0,0,true
+prefix:design report,22.701162,26.173500,49951,0,true
+design-99999,3.827605,4.059500,12044,0,true
+report,10.206205,14.612900,1000000,50076,true
+prefix:read,6.541085,10.112700,49998,49998,true

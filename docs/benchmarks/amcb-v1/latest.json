@@ -1,0 +1,1014 @@
+{
+  "sha": "38e72d9f036802df082fc847aed6609cc9f53eec",
+  "binary_sha256": "ab64201b17669cdb2132d4444a868607d46a317cb891d925e09c8293fc8353ae",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "corpus": "AMCB-v1",
+  "started_utc": "2026-12-20T15:42:15Z",
+  "samples": [
+    {
+      "case": "project",
+      "project": 0,
+      "hit": true,
+      "ms": 7.318,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 0,
+      "hit": true,
+      "ms": 7.003,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 0,
+      "hit": true,
+      "ms": 13.937,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 0,
+      "hit": true,
+      "ms": 5.847,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 0,
+      "hit": true,
+      "ms": 8.508,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 1,
+      "hit": true,
+      "ms": 10.624,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 1,
+      "hit": true,
+      "ms": 9.243,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 1,
+      "hit": true,
+      "ms": 19.579,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 1,
+      "hit": true,
+      "ms": 7.436,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 1,
+      "hit": true,
+      "ms": 10.011,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 2,
+      "hit": true,
+      "ms": 9.597,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 2,
+      "hit": true,
+      "ms": 7.441,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 2,
+      "hit": true,
+      "ms": 12.15,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 2,
+      "hit": true,
+      "ms": 7.008,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 2,
+      "hit": true,
+      "ms": 8.485,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 3,
+      "hit": true,
+      "ms": 7.626,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 3,
+      "hit": true,
+      "ms": 7.19,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 3,
+      "hit": true,
+      "ms": 10.818,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 3,
+      "hit": true,
+      "ms": 6.337,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 3,
+      "hit": true,
+      "ms": 6.861,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 4,
+      "hit": true,
+      "ms": 7.708,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 4,
+      "hit": true,
+      "ms": 11.241,
+      "bytes": 745,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 4,
+      "hit": true,
+      "ms": 16.175,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 4,
+      "hit": true,
+      "ms": 8.936,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 4,
+      "hit": true,
+      "ms": 9.386,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 5,
+      "hit": true,
+      "ms": 10.998,
+      "bytes": 1940,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 5,
+      "hit": true,
+      "ms": 9.616,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 5,
+      "hit": true,
+      "ms": 14.9,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 5,
+      "hit": true,
+      "ms": 10.624,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 5,
+      "hit": true,
+      "ms": 8.542,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 6,
+      "hit": true,
+      "ms": 7.036,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 6,
+      "hit": true,
+      "ms": 9.877,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 6,
+      "hit": true,
+      "ms": 15.051,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 6,
+      "hit": true,
+      "ms": 6.345,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 6,
+      "hit": true,
+      "ms": 6.999,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 7,
+      "hit": true,
+      "ms": 6.287,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 7,
+      "hit": true,
+      "ms": 5.528,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 7,
+      "hit": true,
+      "ms": 13.228,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 7,
+      "hit": true,
+      "ms": 8.795,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 7,
+      "hit": true,
+      "ms": 9.911,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 8,
+      "hit": true,
+      "ms": 8.529,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 8,
+      "hit": true,
+      "ms": 8.422,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 8,
+      "hit": true,
+      "ms": 11.471,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 8,
+      "hit": true,
+      "ms": 11.402,
+      "bytes": 2486,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 8,
+      "hit": true,
+      "ms": 9.106,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 9,
+      "hit": true,
+      "ms": 7.953,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 9,
+      "hit": true,
+      "ms": 7.716,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 9,
+      "hit": true,
+      "ms": 15.005,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 9,
+      "hit": true,
+      "ms": 6.569,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 9,
+      "hit": true,
+      "ms": 5.888,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 10,
+      "hit": true,
+      "ms": 8.944,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 10,
+      "hit": true,
+      "ms": 7.6,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 10,
+      "hit": true,
+      "ms": 16.647,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 10,
+      "hit": true,
+      "ms": 12.052,
+      "bytes": 2486,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 10,
+      "hit": true,
+      "ms": 8.22,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 11,
+      "hit": true,
+      "ms": 12.031,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 11,
+      "hit": true,
+      "ms": 8.674,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 11,
+      "hit": true,
+      "ms": 18.061,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 11,
+      "hit": true,
+      "ms": 14.422,
+      "bytes": 2486,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 11,
+      "hit": true,
+      "ms": 10.495,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 12,
+      "hit": true,
+      "ms": 7.28,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 12,
+      "hit": true,
+      "ms": 9.507,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 12,
+      "hit": true,
+      "ms": 14.575,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 12,
+      "hit": true,
+      "ms": 6.585,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 12,
+      "hit": true,
+      "ms": 6.39,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 13,
+      "hit": true,
+      "ms": 5.787,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 13,
+      "hit": true,
+      "ms": 6.41,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 13,
+      "hit": true,
+      "ms": 13.943,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 13,
+      "hit": true,
+      "ms": 6.563,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 13,
+      "hit": true,
+      "ms": 7.839,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 14,
+      "hit": true,
+      "ms": 8.157,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 14,
+      "hit": true,
+      "ms": 7.279,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 14,
+      "hit": true,
+      "ms": 13.938,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 14,
+      "hit": true,
+      "ms": 8.136,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 14,
+      "hit": true,
+      "ms": 6.579,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 15,
+      "hit": true,
+      "ms": 5.263,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 15,
+      "hit": true,
+      "ms": 5.418,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 15,
+      "hit": true,
+      "ms": 9.723,
+      "bytes": 453,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 15,
+      "hit": true,
+      "ms": 5.544,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 15,
+      "hit": true,
+      "ms": 5.792,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 16,
+      "hit": true,
+      "ms": 7.31,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 16,
+      "hit": true,
+      "ms": 6.059,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 16,
+      "hit": true,
+      "ms": 10.655,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 16,
+      "hit": true,
+      "ms": 5.915,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 16,
+      "hit": true,
+      "ms": 5.163,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 17,
+      "hit": true,
+      "ms": 7.319,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 17,
+      "hit": true,
+      "ms": 8.711,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 17,
+      "hit": true,
+      "ms": 11.61,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 17,
+      "hit": true,
+      "ms": 7.231,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 17,
+      "hit": true,
+      "ms": 7.976,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 18,
+      "hit": true,
+      "ms": 6.195,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 18,
+      "hit": true,
+      "ms": 6.026,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 18,
+      "hit": true,
+      "ms": 10.674,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 18,
+      "hit": true,
+      "ms": 5.504,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 18,
+      "hit": true,
+      "ms": 6.377,
+      "bytes": 2498,
+      "calls": 1
+    },
+    {
+      "case": "project",
+      "project": 19,
+      "hit": true,
+      "ms": 5.802,
+      "bytes": 1939,
+      "calls": 1
+    },
+    {
+      "case": "repo",
+      "project": 19,
+      "hit": true,
+      "ms": 7.231,
+      "bytes": 744,
+      "calls": 1
+    },
+    {
+      "case": "source",
+      "project": 19,
+      "hit": true,
+      "ms": 10.747,
+      "bytes": 454,
+      "calls": 1
+    },
+    {
+      "case": "build_log",
+      "project": 19,
+      "hit": true,
+      "ms": 7.852,
+      "bytes": 2485,
+      "calls": 1
+    },
+    {
+      "case": "manifest",
+      "project": 19,
+      "hit": true,
+      "ms": 6.521,
+      "bytes": 2498,
+      "calls": 1
+    }
+  ],
+  "checks": {
+    "discover": true,
+    "2024-11-05": true,
+    "2025-03-26": true,
+    "2025-06-18": true,
+    "2025-11-25": true,
+    "readonly": true,
+    "nine": true,
+    "scope": true,
+    "no_leak": true,
+    "legacy": true,
+    "tcp_owner": true,
+    "changes": true
+  },
+  "rg": [
+    {
+      "project": 0,
+      "ms": 48.749,
+      "hit": true
+    },
+    {
+      "project": 1,
+      "ms": 68.124,
+      "hit": true
+    },
+    {
+      "project": 2,
+      "ms": 35.824,
+      "hit": true
+    },
+    {
+      "project": 3,
+      "ms": 37.158,
+      "hit": true
+    },
+    {
+      "project": 4,
+      "ms": 44.615,
+      "hit": true
+    },
+    {
+      "project": 5,
+      "ms": 43.155,
+      "hit": true
+    },
+    {
+      "project": 6,
+      "ms": 45.521,
+      "hit": true
+    },
+    {
+      "project": 7,
+      "ms": 39.117,
+      "hit": true
+    },
+    {
+      "project": 8,
+      "ms": 39.541,
+      "hit": true
+    },
+    {
+      "project": 9,
+      "ms": 37.624,
+      "hit": true
+    },
+    {
+      "project": 10,
+      "ms": 40.96,
+      "hit": true
+    },
+    {
+      "project": 11,
+      "ms": 42.138,
+      "hit": true
+    },
+    {
+      "project": 12,
+      "ms": 37.552,
+      "hit": true
+    },
+    {
+      "project": 13,
+      "ms": 39.111,
+      "hit": true
+    },
+    {
+      "project": 14,
+      "ms": 37.043,
+      "hit": true
+    },
+    {
+      "project": 15,
+      "ms": 41.846,
+      "hit": true
+    },
+    {
+      "project": 16,
+      "ms": 36.731,
+      "hit": true
+    },
+    {
+      "project": 17,
+      "ms": 34.124,
+      "hit": true
+    },
+    {
+      "project": 18,
+      "ms": 37.248,
+      "hit": true
+    },
+    {
+      "project": 19,
+      "ms": 37.628,
+      "hit": true
+    }
+  ],
+  "soak": [],
+  "updates": [
+    {
+      "ms": 27.684,
+      "hit": true
+    },
+    {
+      "ms": 36.991,
+      "hit": true
+    },
+    {
+      "ms": 33.019,
+      "hit": true
+    },
+    {
+      "ms": 32.065,
+      "hit": true
+    },
+    {
+      "ms": 34.922,
+      "hit": true
+    },
+    {
+      "ms": 45.975,
+      "hit": true
+    },
+    {
+      "ms": 34.908,
+      "hit": true
+    },
+    {
+      "ms": 34.685,
+      "hit": true
+    },
+    {
+      "ms": 39.654,
+      "hit": true
+    },
+    {
+      "ms": 44.236,
+      "hit": true
+    },
+    {
+      "ms": 42.007,
+      "hit": true
+    },
+    {
+      "ms": 48.982,
+      "hit": true
+    },
+    {
+      "ms": 34.232,
+      "hit": true
+    },
+    {
+      "ms": 41.705,
+      "hit": true
+    },
+    {
+      "ms": 31.651,
+      "hit": true
+    },
+    {
+      "ms": 38.576,
+      "hit": true
+    },
+    {
+      "ms": 33.294,
+      "hit": true
+    },
+    {
+      "ms": 38.473,
+      "hit": true
+    },
+    {
+      "ms": 37.277,
+      "hit": true
+    },
+    {
+      "ms": 34.832,
+      "hit": true
+    }
+  ],
+  "recall10": 1.0,
+  "warm_p95_ms": 15.005,
+  "incremental_p95_ms": 45.975,
+  "soak_seconds": 0,
+  "max_sample_gap_s": 0
+}

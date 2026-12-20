@@ -35,8 +35,10 @@ ships with Windows 11 and is installed by the NSIS bundle otherwise.
 
 ```bash
 cargo fmt --all -- --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo test
+npm ci --prefix apps/desktop
+npm run build --prefix apps/desktop
+cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo test --workspace
 
 cd apps/desktop
 npm run lint

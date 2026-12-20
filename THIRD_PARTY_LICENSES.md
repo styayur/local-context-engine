@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Local Context Engine is [MPL-2.0](LICENSE) licensed, matching the Rust workspace
+AnamaAura (formerly Local Context Engine) is [MPL-2.0](LICENSE) licensed, matching the Rust workspace
 metadata. The [license text](https://www.mozilla.org/en-US/MPL/2.0/) governs the
 project; an earlier README incorrectly identified it as MIT.
 
@@ -20,3 +20,12 @@ Renovate and zvec-grep were design references, not framework dependencies. No
 upstream implementation was copied or bundled in the planner upgrade. There
 is no runtime or Rust crate dependency on CodeForge Engine. Its former external
 CI integration has been retired.
+
+## Text discovery in 0.3
+
+The project uses the [ripgrep](https://github.com/BurntSushi/ripgrep) ignore matcher
+(`ignore` 0.4.35 and `globset` 0.4.22, Unlicense OR MIT). The lockfile also
+pins `bstr` 1.14.0 and `crossbeam-deque` 0.8.8 (MIT OR Apache-2.0),
+`walkdir` 2.5.1 and `same-file` 1.0.6 (Unlicense/MIT). Preserve their
+upstream notices when redistributing. The separate SDK and Filesystem MCP
+comparison uses an isolated npm installation and is excluded from the product.
