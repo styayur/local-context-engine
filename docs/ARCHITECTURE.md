@@ -1,6 +1,6 @@
 # Architecture
 
-LCE separates query meaning, operating-system access, candidate planning and
+AnamaAura separates query meaning, operating-system access, candidate planning and
 ranking. The same SearchService composes these parts for CLI, Desktop and MCP.
 
 ## Data flow
@@ -48,5 +48,20 @@ to callers rather than being represented as proof of freshness.
 The optional index service answers typed requests over a local named pipe.
 Search is read-only; activation and confirmed process termination remain in the
 user process. [Security](SECURITY.md) documents what that boundary does and does
-not protect. Full-text or semantic providers are [future work](ROADMAP.md), not
-part of the current search path.
+not protect.
+
+## Machine context layers
+
+| Layer | Implementation |
+|---|---|
+| 1 Native providers | Existing Windows providers plus GetExtendedTcpTable for IPv4 and IPv6 listeners |
+| 2 Machine entities | LocalEntity and typed graph entities with evidence, attributes and observation times |
+| 3 Storage | Versioned file metadata, bounded in-memory text catalog and four process-local graph observations |
+| 4 Retrieval | Existing planner and ranker, term overlap and exact text deduplication |
+| 5 Orchestration | search-daemon context, typed incoming and outgoing edges, scoped changes and item budgets |
+| 6 Gateway | Read-only local stdio tools with schema validation and legacy negotiation |
+
+Workspace recognition uses authorized roots and manifests. Git markers, observed writes and
+TCP ownership are separate facts. Toolchain and language links are inferences.
+Executable containment is a weak association, and missing evidence stays unknown.
+Only drive metadata persists across sessions. Restarting expires text and graph observations.

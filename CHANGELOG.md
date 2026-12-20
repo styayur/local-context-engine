@@ -1,37 +1,12 @@
 # Changelog
 
-User-visible release history. v1.0.0 is a preparation target, not a published
-version. Earlier detailed engineering notes remain in the documentation archive.
+## v0.3.0 Anamorphosis · Unreleased
 
-## v1.0.0
-
-**Unreleased draft.** This section consolidates the intended first stable release
-scope, including capabilities already shipped in v0.2.0; it does not imply that
-they were all introduced after that release.
-
-### Added
-
-- User guides for query planning, indexing, providers, security and development.
-- A release-oriented capability map that distinguishes Stable, Experimental and Future.
-- Reproducible million-record performance evidence with complete query results and limitations.
-
-### Changed
-
-- Installation and usage documentation now leads with local Windows discovery and explainable queries.
-- Development history and raw measurement captures are preserved under `docs/archive`.
-- Compatibility statements describe the implemented CLI/query workflows without promising universal desktop or service deployment support.
-
-### Performance
-
-- Existing selective planning retains useful indexed conditions when other terms require verification.
-- Existing early posting pruning reduces peak construction working set in the recorded million-record probe; retained accelerator bytes are unchanged.
-- Common-query fallback and workload/hardware limits remain explicit; this documentation revision introduces no runtime performance change.
-
-### Security
-
-- Clarified offline metadata indexing, local cache sensitivity and the optional service's MFT filename-visibility boundary.
-- Corrected README license identification to MPL-2.0, matching LICENSE and Cargo metadata.
-- No changes to permissions, protocols, persistence, application logic or tests.
+- Renamed the project to AnamaAura with new CLI and MCP commands and legacy executable aliases.
+- Added experimental project, Git, build, TCP and text evidence, typed relations and observation deltas.
+- Added structured read-only MCP tools, content budgets, cancellation and desktop project inspection.
+- Empty drive lists now disable collection. Text retrieval requires separate, explicit folder authorization.
+- Retired the unpublished [v1.0.0 proposal](docs/releases/v1.0.0.md). See [upgrade instructions](docs/RELEASE_PREPARATION.md).
 
 ## v0.2.0 — 2026-10-13
 

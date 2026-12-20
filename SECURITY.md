@@ -5,11 +5,10 @@ optional privileged service, read [Security and privacy](docs/SECURITY.md).
 
 ## Reporting vulnerabilities
 
-Use [GitHub private vulnerability reporting](https://github.com/styayur/local-context-engine/security/advisories/new)
+Use [GitHub private vulnerability reporting](https://github.com/styayur/AnamaAura/security/advisories/new)
 when available. Include the affected version, Windows build, backend and a minimal
 reproduction without private paths or credentials. Do not put sensitive
 reproductions in a public issue. If private reporting is unavailable, open a
 non-sensitive issue asking the maintainer for a private contact channel.
 
-The current published release is v0.2.0. v1.0.0 remains an unreleased candidate;
-no maintenance lifetime or third-party security certification is implied.
+The published release is v0.2.0. AnamaAura v0.3.0 remains under development.

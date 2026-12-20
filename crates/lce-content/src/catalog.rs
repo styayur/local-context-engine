@@ -6,11 +6,11 @@ use std::{
     collections::{BTreeMap, BTreeSet, HashSet},
     fs::File,
     io::Read,
-    os::windows::{fs::MetadataExt, io::AsRawHandle},
+    os::windows::{ffi::OsStrExt, fs::MetadataExt, io::AsRawHandle},
     path::{Component, Path, PathBuf, Prefix},
 };
 use windows_sys::Win32::Storage::FileSystem::{
-    GetDriveTypeW, GetFileInformationByHandle, GetFinalPathNameByHandleW,
+    GetDriveTypeW, GetFileInformationByHandle, GetFinalPathNameByHandleW, GetLongPathNameW,
     BY_HANDLE_FILE_INFORMATION, FILE_ATTRIBUTE_REPARSE_POINT,
 };
 
@@ -151,8 +151,31 @@ fn safe_root(path: &Path) -> Option<PathBuf> {
     }
     let canonical = cursor.canonicalize().ok()?;
     let raw = canonical.to_str()?.strip_prefix(r"\\?\")?;
+    // Windows may supply an 8.3 alias for TEMP. Resolve only that spelling,
+    // retaining the original path's reparse checks and rejecting redirected paths.
     if !raw.eq_ignore_ascii_case(cursor.to_str()?) {
-        return None;
+        let wide: Vec<_> = cursor.as_os_str().encode_wide().chain([0]).collect();
+        let mut out = vec![0u16; 32768];
+        // SAFETY: wide is terminated and out provides the full indicated capacity.
+        let len =
+            unsafe { GetLongPathNameW(wide.as_ptr(), out.as_mut_ptr(), out.len() as u32) } as usize;
+        if len == 0
+            || len >= out.len()
+            || !raw.eq_ignore_ascii_case(&String::from_utf16(&out[..len]).ok()?)
+        {
+            return None;
+        }
+        for part in Path::new(raw).components() {
+            if let Component::Normal(name) = part {
+                let name = name.to_str()?;
+                if private(name) && !["users", "appdata"].contains(&name.to_lowercase().as_str()) {
+                    return None;
+                }
+            }
+        }
+        if private(canonical.file_name()?.to_str()?) {
+            return None;
+        }
     }
     Some(canonical)
 }
@@ -162,7 +185,7 @@ fn safe_root(path: &Path) -> Option<PathBuf> {
 fn read(path: &Path, max: u64) -> Option<Vec<u8>> {
     let file = File::open(path).ok()?;
     let mut info = BY_HANDLE_FILE_INFORMATION::default();
-    let mut name = vec![0u16; 32768];
+    let mut name = vec![0u16; path.as_os_str().len().min(32767) + 2];
     let h = file.as_raw_handle();
     // SAFETY: file owns a live handle; both outputs point to writable storage.
     let len = unsafe {
@@ -546,7 +569,8 @@ mod tests {
         let stop = || false;
         assert!(idx.refresh(&[], &stop).roots.is_empty());
         let roots = [root.clone()];
-        assert_eq!(idx.refresh(&roots, &stop).report.updated, 2);
+        let first = idx.refresh(&roots, &stop);
+        assert_eq!(first.report.updated, 2, "{:?}", first.report);
         assert_eq!(idx.search("搜索", None, &stop).len(), 1);
         assert_eq!(idx.search("index", Some("rs"), &stop)[0].line, 2);
         assert!(idx.search("index", Some("py"), &stop).is_empty());

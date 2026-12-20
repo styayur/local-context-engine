@@ -5,7 +5,7 @@
 Use Windows x64, current stable Rust MSVC, Visual Studio C++ Build Tools, Node 22
 (the CI version) and npm. Desktop requires WebView2. Cargo declares Rust 1.82,
 but current CI tests stable, not that minimum; minimum-toolchain compatibility
-must be checked before a v1.0 promise. Linux is not a supported runtime backend.
+must be checked before a minimum-toolchain promise. Linux is not a supported runtime backend.
 
 ## Build and existing gates
 
@@ -39,7 +39,4 @@ in the [archive](archive/README.md); they are not current installation guidance.
 
 ## Release readiness
 
-[Release preparation](RELEASE_PREPARATION.md) lists remaining gates. The draft
-[release notes](releases/v1.0.0.md) do not change Cargo/package versions or create
-a tag. Desktop build success alone does not establish successful rendering on a
-real Windows machine.
+[Release preparation](RELEASE_PREPARATION.md) lists remaining gates. See the [migration checklist](RELEASE_PREPARATION.md) for native acceptance.

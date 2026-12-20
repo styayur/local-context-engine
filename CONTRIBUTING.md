@@ -15,8 +15,8 @@
 ## Getting set up
 
 ```powershell
-git clone https://github.com/styayur/local-context-engine
-cd local-context-engine
+git clone https://github.com/styayur/AnamaAura
+cd AnamaAura
 
 # Rust workspace
 cargo test
@@ -56,7 +56,7 @@ to get a review comment, so please run it locally first.
 | `crates/ranking`              | heuristic scoring and usage memory            |
 | `crates/windows-*`            | one OS domain each                            |
 | `crates/search-daemon`        | the composition root every front end uses     |
-| `crates/search-cli`           | `localsearch.exe`                             |
+| `crates/search-cli`           | `anamaaura.exe`                             |
 | `crates/search-mcp`           | the MCP server                                |
 | `apps/desktop`                | Tauri shell + React UI                        |
 

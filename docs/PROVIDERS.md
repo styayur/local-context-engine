@@ -14,11 +14,11 @@ implementing it rather than copying an obsolete trait declaration.
 | Windows | Top-level window snapshots | Visibility/ownership filters; not accessibility-tree or browser-tab search |
 
 ```powershell
-localsearch --providers
-localsearch "type:app vscode"
-localsearch "type:process python"
-localsearch "type:service state:running"
-localsearch "type:window github"
+anamaaura --providers
+anamaaura "type:app vscode"
+anamaaura "type:process python"
+anamaaura "type:service state:running"
+anamaaura "type:window github"
 ```
 
 A snapshot may change immediately after a query. Failed or unavailable providers

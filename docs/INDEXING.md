@@ -10,17 +10,17 @@ protect the cache as sensitive metadata. See [Security](SECURITY.md).
 
 ## Backends
 
-On first run, an empty `indexedDrives` setting selects every fixed local volume,
-with a default ceiling of 1,000,000 entries including directories. Permission
-failures and that ceiling can make the index incomplete. Settings live in
-`%LOCALAPPDATA%\LocalContextEngine\settings.json`, alongside local cache/usage
-data. To restrict the local index, set `indexedDrives` to drive letters such as
-`["C"]` in the existing settings file (preserving its other fields), restart the
-client and rebuild the index. Desktop settings expose backend and entry-limit
-controls; drive selection is configured in the JSON file.
-`path:` filters query results; they do not restrict collection. The CLI has no
-`--root` option. Optional service-owned indexing has its own deployment scope;
-client settings must not be treated as a service permission boundary.
+In v0.3 the default drive scope is empty. Set indexedDrives in Desktop → Index or in
+`%LOCALAPPDATA%\LocalContextEngine\settings.json` to allow fixed drive letters.
+Restart and rebuild with the desired backend. A path filter never grants access or restricts collection.
+Maximum default metadata entries are 1,000,000. Service scope belongs to its own account.
+
+The separate contentRoots array authorizes folder metadata and text. It has no drive fallback.
+The session catalog scans at most 16 roots, 24 directory levels and 8,192 entries, retaining
+at most 4,096 documents, 16 MiB of inputs and 500,000 tokens. Each document must fit
+512 KiB. Text queries recheck authorized bytes and update only changed token sets.
+Coverage reports skips, unreadable inputs, changes and truncation. Metadata scans read
+ignore rules without indexing the bodies. No production text index is serialized to disk.
 
 | Backend | Behavior | Limitations |
 |---|---|---|
@@ -55,10 +55,10 @@ compressed posting format. Retained index estimates and process working set
 measure different things; [Benchmarks](BENCHMARKS.md) reports both.
 
 ```powershell
-localsearch --index-status
-localsearch --rebuild-index
-localsearch --update-index
-localsearch --service-status
+anamaaura --index-status
+anamaaura --rebuild-index
+anamaaura --update-index
+anamaaura --service-status
 ```
 
 Rebuild/update modify local index state, not source files. Follow the

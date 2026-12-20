@@ -311,7 +311,7 @@ fn live(graph: &mut Graph, roots: &BTreeMap<PathBuf, String>, warnings: &mut Vec
 #[derive(Default, Debug)]
 pub struct Context {
     catalog: Catalog,
-    history: VecDeque<(u64, Graph)>,
+    history: VecDeque<(u64, Graph, bool)>,
     native: Graph,
     native_at: u64,
 }
@@ -354,7 +354,7 @@ impl Context {
             .duration_since(UNIX_EPOCH)
             .unwrap_or_default()
             .as_millis() as u64;
-        let at = self.history.back().map_or(now, |(n, _)| now.max(n + 1));
+        let at = self.history.back().map_or(now, |(n, _, _)| now.max(n + 1));
         let scope = service.settings().content_roots;
         let snap = if method == "search_content" {
             self.catalog.refresh(&scope, &stop)
@@ -387,15 +387,39 @@ impl Context {
         } else {
             let mut graph = Graph::new();
             let roots = projects(&snap, &mut graph);
-            live(&mut graph, &roots, &mut warnings);
             let id = args["id"].as_str().unwrap_or("");
+            // Project-only views avoid inspecting unrelated Windows processes.
+            // A delta compares the same domains as its starting observation.
+            let include_runtime = match method {
+                "search" => matches!(kind, "" | "process" | "port"),
+                "get_related_entities" | "get_project_context" => {
+                    id.starts_with("process:")
+                        || id.starts_with("port:")
+                        || matches!(kind, "" | "process" | "port")
+                }
+                "get_entity" => {
+                    id.starts_with("workspace:")
+                        || id.starts_with("process:")
+                        || id.starts_with("port:")
+                }
+                "get_changes_since" => self
+                    .history
+                    .iter()
+                    .find(|(stamp, _, _)| Some(*stamp) == args["since"].as_u64())
+                    .is_some_and(|(_, _, runtime)| *runtime),
+                _ => false,
+            };
+            if include_runtime {
+                live(&mut graph, &roots, &mut warnings);
+            }
+
             let response = match method {
                 "get_changes_since" => {
                     let since = args["since"].as_u64().ok_or("invalid-cursor")?;
                     let old = &self
                         .history
                         .iter()
-                        .find(|(cursor, _)| *cursor == since)
+                        .find(|(cursor, _, _)| *cursor == since)
                         .ok_or("expired-cursor")?
                         .1;
                     let changed=graph.iter().filter(|(k,e)|old.get(*k)!=Some(*e)).map(|(k,e)|json!({"change":if old.contains_key(k){"updated"}else{"observed"},"entity":e.view(at)}));
@@ -523,7 +547,7 @@ impl Context {
             if stop() {
                 return Err("timeout");
             }
-            self.history.push_back((at, graph));
+            self.history.push_back((at, graph, include_runtime));
             while self.history.len() > 4 {
                 self.history.pop_front();
             }
@@ -533,6 +557,10 @@ impl Context {
             return Err("timeout");
         }
         reply["coverage"] = json!(snap.report);
+        if method != "search_content" {
+            reply["coverage"]["runtime"] =
+                json!(self.history.back().is_some_and(|(_, _, runtime)| *runtime));
+        }
         reply["warnings"] = json!(warnings);
         reply["documents"] = json!(self.catalog.documents());
         reply["elapsed_ms"] = json!(start.elapsed().as_millis());

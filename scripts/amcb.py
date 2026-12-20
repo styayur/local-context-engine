@@ -71,7 +71,7 @@ def exercise(root):
     checks["scope"]=rpc("tools/call",{"name":"search_content",
         "arguments":{"query":"forbidden","root":str(root.parent)}})[0]["isError"]
     checks["no_leak"]=not tool("search_content",query="forbidden")[0]["results"]
-    checks["legacy"]=tool("search_processes",query="anamaaura",limit=2)[0]["results"]!=[]
+    checks["legacy"]=tool("search_processes",query=binary.stem,limit=2)[0]["results"]!=[]
     with socket.socket() as sock:
         sock.bind(("127.0.0.1",0))
         sock.listen()
@@ -122,6 +122,7 @@ def exercise(root):
         persist()
         time.sleep(60)
     data["soak_seconds"]=int(time.monotonic()-t)
+    data["max_sample_gap_s"]=max([b[0]-a[0] for a,b in zip(data["soak"],data["soak"][1:])],default=0)
 
 serial=0
 with tempfile.TemporaryDirectory(prefix="amcb") as tmp:
@@ -148,5 +149,5 @@ with tempfile.TemporaryDirectory(prefix="amcb") as tmp:
             persist()
             proc.wait(timeout=15)
 if not (all(data["checks"].values()) and data["recall10"]>=.90 and data["warm_p95_ms"]<=100 and
-        data["incremental_p95_ms"]<=1000 and all(x["hit"] for x in data["updates"]) and all(x[2] for x in data["soak"])):
+        data["incremental_p95_ms"]<=1000 and all(x["hit"] for x in data["updates"]) and data["max_sample_gap_s"]<=90 and all(x[2] for x in data["soak"])):
     raise SystemExit(1)

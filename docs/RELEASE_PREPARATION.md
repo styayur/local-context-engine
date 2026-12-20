@@ -1,33 +1,17 @@
-# v1.0.0 release preparation
+# AnamaAura v0.3.0 · Anamorphosis
 
-**Status: draft, not ready to tag solely on documentation approval.** Runtime,
-frontend and desktop package versions remain 0.2.0. This documentation change
-does not create a compatibility guarantee, tag or release binary.
+**Unreleased.** The former [v1.0.0 draft](releases/v1.0.0.md) is retained for historical evidence. Its unpublished, asset-free GitHub draft was withdrawn. The original v0.1.0 and v0.2.0 tags and downloads retain their identities.
 
-## Prepared in this documentation stage
+## Moving from Local Context Engine
 
-- User-facing README, canonical guides and Stable/Experimental/Future labels.
-- Evidence-preserving history archive and honest performance methodology.
-- [Changelog](../CHANGELOG.md) and [user-facing release draft](releases/v1.0.0.md).
-- [Documentation verification procedure](DOCUMENTATION_CHECKS.md).
+1. Close clients and the desktop. Back up settings.json and usage.json from `%LOCALAPPDATA%\LocalContextEngine`. Keep the old binaries and cache for rollback.
+2. Install AnamaAura separately or extract to a new directory. The Tauri identifier stays stable. Do not overwrite a running installation. Old executable aliases are included in the portable bundle. Verify launch and preferences before removing the old desktop.
+3. Existing explicit drive selections remain. Missing, invalid or empty selections disable drive indexing. Review any explicit drive-wide access. Text and project discovery require a separate contentRoots list of local absolute directories. Close and restart all clients after changing authorization.
+4. Rebuild metadata with the same backend you intend to use. The cache namespace is new. Legacy schema-3 files remain intact. MCP only loads scan metadata. Use `anamaaura --backend scan --rebuild-index` and check the corresponding `--index-status`. Old clients can interpret an empty list as full access. Restore reviewed settings before starting any old client.
+5. The optional service retains the SCM name lce-index-service and the v1 pipe. Never register a SYSTEM executable in a user-writable folder. In an administrative maintenance window stop and remove the old registration with the old binary, install the verified new binary from an administrator-controlled directory, start and check `anamaaura --service-status`. Roll back by reversing that sequence. The service account has a separate profile and scope. Never copy user content grants into it.
 
-## Required before publication
+## Publication gates
 
-- Merge the reviewed documentation PR only after its original CI and Regression Gate are green.
-- Align Cargo/workspace, frontend and Tauri package metadata to 1.0.0 in a separately reviewed release change, including generated lockfile version entries as needed.
-- Validate CLI/protocol/cache compatibility and state the supported platform/toolchain policy.
-- Build final artifacts from the exact reviewed tag candidate; verify installation, uninstall, version output and published checksums.
-- Review license notices against final dependency inventories and bundled artifacts; optional external tools are not licensed by this project.
+Record exact commit, hardware, Windows build, compiler and raw results. Require protected main CI, native Windows install and upgrade from published v0.2, rendering and uninstall, service and ACL checks across accounts, volume recovery, 24-hour stability, security and notice review, and reproducible benchmark evidence. Keep all failed cases. A test using a legacy JSON fixture only proves settings compatibility.
 
-- Validate Rust 1.82 or revise the declared minimum in a separate code/release change.
-- Resolve desktop package/lockfile root license metadata (MIT) against repository LICENSE and Cargo metadata (MPL-2.0); no separate desktop LICENSE was found.
-- Repeat the million-record probe with complete hardware/target metadata; report all queries and process memory separately from index estimates.
-- Validate desktop rendering on a clean Windows/WebView2 installation; historical notes include a blank-window observation.
-- Exercise optional service installation/uninstallation, named-pipe ACLs, multi-volume journal recovery and filename visibility under the intended user accounts.
-
-## Release handling
-
-The GitHub draft uses the proposed `v1.0.0` name but remains unpublished. Do not
-push that tag or publish the draft until all release gates above have recorded
-evidence. The draft contains no fabricated binary/validation claim. Passing a
-documentation PR does not resolve packaging, MSRV or platform-acceptance work.
+Only after qualification, build the reviewed tag via [Release Windows build](../.github/workflows/release.yml). The expected assets are `anamaaura-windows-x64-v0.3.0.zip`, `anamaaura-desktop-v0.3.0-setup.exe` and `SHA256SUMS.txt`. Download each published file, recompute its SHA256, verify against the signed-off build inventory, repeat the smoke tests and check Latest. Never replace a published artifact.

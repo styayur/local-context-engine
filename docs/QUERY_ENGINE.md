@@ -30,9 +30,9 @@ recency and optional usage. `--explain` exposes compilation and plan/ranking
 information; `--providers` and `--index-status` expose provider health.
 
 ```powershell
-localsearch --explain "ext:pdf report"
-localsearch --explain "prefix:read"
-localsearch --json "type:process python"
+anamaaura --explain "ext:pdf report"
+anamaaura --explain "prefix:read"
+anamaaura --json "type:process python"
 ```
 
 Different snapshots, clocks, usage history or fuzzy settings can change results.

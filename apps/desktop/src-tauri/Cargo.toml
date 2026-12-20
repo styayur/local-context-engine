@@ -10,7 +10,8 @@ publish = false
 
 [lib]
 name = "anamaaura_desktop_lib"
-crate-type = ["staticlib", "cdylib", "rlib"]
+# Windows ships one executable. There is no public DLL interface.
+crate-type = ["rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
