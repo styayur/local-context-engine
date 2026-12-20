@@ -8,13 +8,13 @@ $profileDir = Join-Path $env:LOCALAPPDATA 'LocalContextEngine'
 $settings = Join-Path $profileDir 'settings.json'
 if (Test-Path -LiteralPath $settings) { throw 'Expected a clean profile' }
 New-Item -ItemType Directory -Force -Path $profileDir | Out-Null
-'{"language":"zh-cn","resultLimit":37,"indexedDrives":[]}' | Set-Content -Encoding utf8NoBOM $settings
+'{"language":"zh-cn","resultLimit":37,"indexedDrives":[]}' | Set-Content -Encoding ascii $settings
 $original = (Get-FileHash -LiteralPath $settings).Hash
 $bundle = @(Get-ChildItem target/release/bundle/nsis -Filter '*setup.exe')
 if ($bundle.Count -ne 1) { throw 'Expected one new installer' }
 $setup = Start-Process -FilePath $bundle[0].FullName -ArgumentList "/S /D=$installDir" -WindowStyle Hidden -PassThru
 if (!$setup.WaitForExit(120000) -or $setup.ExitCode) { throw 'Install failed' }
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+Add-Type -AssemblyName WindowsBase, UIAutomationClient, UIAutomationTypes
 $app = Start-Process -FilePath "$installDir\anamaaura-desktop.exe" -WindowStyle Hidden -PassThru
 try {
     $translated = $false

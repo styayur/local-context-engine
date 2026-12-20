@@ -197,11 +197,17 @@ fn an_indexed_tree_survives_a_restart() {
         ..IndexConfig::default()
     };
 
-    FileProvider::new(config, IndexBackend::Scan, label.clone())
+    FileProvider::new(config.clone(), IndexBackend::Scan, label.clone())
         .rebuild()
         .unwrap();
 
-    let reopened = FileProvider::new(IndexConfig::default(), IndexBackend::Scan, label.clone());
+    let revoked = FileProvider::new(IndexConfig::default(), IndexBackend::Scan, label.clone());
+    assert!(
+        !revoked.is_ready(),
+        "empty authorization must not load a scoped cache"
+    );
+
+    let reopened = FileProvider::new(config, IndexBackend::Scan, label.clone());
     assert!(reopened.is_ready(), "the cache should have been loaded");
     let hits = reopened.collect(&SearchQuery::plain("persisted")).unwrap();
     assert_eq!(hits.len(), 1);
