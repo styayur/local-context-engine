@@ -1,6 +1,6 @@
 [package]
 name = "lce-integration-tests"
-description = "Workspace-level integration tests for Local Context Engine"
+description = "Workspace-level integration tests for AnamaAura"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

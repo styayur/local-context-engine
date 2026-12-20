@@ -1,0 +1,17 @@
+{
+  "revision": "afa4b0f7b52160a1e8bb4c70f3ba146dc9cb1c3f",
+  "binary_sha256": "ab64201b17669cdb2132d4444a868607d46a317cb891d925e09c8293fc8353ae",
+  "relations": [
+    "artifact",
+    "config",
+    "directory",
+    "file",
+    "git",
+    "language",
+    "log",
+    "process",
+    "toolchain"
+  ],
+  "inferred_workspace_and_observed_port": true,
+  "closed_listener_gone": true
+}
