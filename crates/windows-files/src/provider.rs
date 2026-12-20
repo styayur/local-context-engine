@@ -824,6 +824,12 @@ pub fn collect_candidates_with_plan(
     let planned = planner::plan(store, accelerators, query);
     let prepared = PreparedQuery::new(query);
     let mut out = Vec::new();
+    // One text token must occur in the basename. Multi-token queries can
+    // also use path components, so they must bypass this prefilter.
+    let required = match prepared.tokens.as_slice() {
+        [token] if token.is_ascii() => FileStore::pair_mask(token),
+        _ => 0,
+    };
     let mut after_filters = 0usize;
     let mut verified = 0usize;
     let mut truncated = false;
@@ -833,6 +839,9 @@ pub fn collect_candidates_with_plan(
                     after_filters: &mut usize,
                     verified: &mut usize,
                     truncated: &mut bool| {
+        if required != 0 && !store.may_contain(id, required) {
+            return;
+        }
         let Some(record) = store.records().get(id as usize).copied() else {
             return;
         };

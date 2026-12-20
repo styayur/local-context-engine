@@ -92,7 +92,8 @@ impl PersistedIndex {
     /// format change invisible to callers.
     #[must_use]
     pub fn into_parts(self) -> (FileStore, SearchAccelerators, JournalRegistry) {
-        let store = self.store;
+        let mut store = self.store;
+        store.rebuild_masks();
         let accelerators = self
             .accelerators
             .unwrap_or_else(|| SearchAccelerators::build(&store));
