@@ -59,6 +59,8 @@ python scripts/amcb.py target/release/anamaaura-mcp.exe --out target/soak.json -
 
 ## Component decisions
 
+[Optional CPU experiment](OPTIONAL.md) follows the initial review with measured Python bindings, a pinned multilingual encoder and raw samples.
+
 | Candidate | Fit and evaluation boundary |
 |---|---|
 | [Tantivy](https://github.com/quickwit-oss/tantivy) | Rust inverted index. A possible durable alternative if larger corpora justify segment management, deletion handling and private disk storage. |
