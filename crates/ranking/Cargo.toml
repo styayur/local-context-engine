@@ -1,6 +1,6 @@
 [package]
 name = "ranking"
-description = "Deterministic heuristic ranking and usage-boosted scoring for Local Context Engine"
+description = "Deterministic heuristic ranking and usage-boosted scoring for AnamaAura"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

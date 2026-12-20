@@ -194,7 +194,7 @@ impl LceError {
                 "Unable to access this volume. Administrator privileges may be required."
             }
             LceError::Permission(PermissionError::ElevationRequired { .. }) => {
-                "Run Local Context Engine as administrator to index this volume, or keep using the fallback file backend."
+                "Run AnamaAura as administrator to index this volume, or keep using the fallback file backend."
             }
             LceError::Index(IndexError::NotNtfs { .. }) => {
                 "Only NTFS volumes support the MFT backend; the directory scan backend will be used instead."

@@ -44,6 +44,9 @@ export function SettingsPanel({
   onClose,
   t,
 }: SettingsPanelProps) {
+  const [drives,setDrives]=useState(settings.indexedDrives.join(","));
+  const [roots,setRoots]=useState(settings.contentRoots.join("\n"));
+  const [binary,setBinary]=useState("anamaaura-mcp.exe");
   const [tab, setTab] = useState<Tab>("general");
 
   return (
@@ -134,6 +137,14 @@ export function SettingsPanel({
 
             {tab === "index" && (
               <Section title={t("settings.index")}>
+                <label>{t("aura.drives")}
+                  <input className="aura-field" value={drives} onChange={e=>setDrives(e.target.value)}/>
+                </label>
+                <label>{t("aura.roots")}
+                  <textarea rows={3} className="aura-field" value={roots} onChange={e=>setRoots(e.target.value)}/>
+                </label>
+                <p>{t("aura.privacy")}</p>
+                <button type="button" className="lce-chip" disabled={!/^(\s*[a-z]\s*(,\s*[a-z]\s*)*)?$/i.test(drives)} onClick={()=>onChange({indexedDrives:drives.toUpperCase().match(/[A-Z]/g)??[],contentRoots:roots.split("\n").map(x=>x.trim()).filter(Boolean)})}>{t("aura.save")}</button>
                 <Row label={t("settings.indexBackend")}>
                   <select
                     className="lce-chip"
@@ -268,6 +279,10 @@ export function SettingsPanel({
             {tab === "about" && (
               <Section title={t("app.name")}>
                 <p>{t("settings.about.body")}</p>
+                <label>{t("aura.binary")}
+                  <input className="aura-field" value={binary} onChange={e=>setBinary(e.target.value)}/>
+                </label>
+                <textarea className="aura-field" readOnly rows={8} value={JSON.stringify({mcpServers:{anamaaura:{command:binary}}},null,2)} onFocus={e=>e.currentTarget.select()}/>
                 <p className="mt-3 text-[var(--lce-muted)]">
                   {t("settings.about.version", { version: __APP_VERSION__ })}
                 </p>

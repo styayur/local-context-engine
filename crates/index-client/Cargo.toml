@@ -1,6 +1,6 @@
 [package]
 name = "index-client"
-description = "Named Pipe client for the privileged Local Context Engine index service"
+description = "Named Pipe client for the privileged AnamaAura index service"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

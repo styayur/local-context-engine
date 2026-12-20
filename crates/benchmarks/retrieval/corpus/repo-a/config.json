@@ -1,0 +1,4 @@
+{
+  "name": "json path tool",
+  "query": "$.store.book[0].title"
+}

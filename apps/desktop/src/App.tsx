@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { ContextPanel } from "./components/ContextPanel";
 import { ContextMenu } from "./components/ContextMenu";
 import { ConfirmDialog } from "./components/ConfirmDialog";
 import { EmptyState } from "./components/EmptyState";
@@ -41,6 +42,7 @@ const FALLBACK_SETTINGS: Settings = {
   usageRanking: true,
   indexBackend: "auto",
   indexedDrives: [],
+  contentRoots: [],
   maxIndexEntries: 1_000_000,
   includeDirectories: true,
   hotkey: "Alt+Space",
@@ -56,6 +58,7 @@ interface PendingConfirmation {
 }
 
 export default function App() {
+  const [mode,setMode]=useState("native");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"all" | EntityType>("all");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -89,7 +92,7 @@ export default function App() {
   }, []);
 
   const { state, response, error, rebuilding, rebuild, clearError } = useSearch(
-    query,
+    mode==="native"?query:"",
     types,
     settings.resultLimit,
     shellAvailable.current,
@@ -274,7 +277,12 @@ export default function App() {
         t={t}
       />
 
-      <TypeFilter active={filter} onChange={setFilter} counts={counts} t={t} />
+      <nav className="aura-tabs">
+        {["native","workspace","git","port","process","text"].map(key=>
+          <button type="button" className="lce-chip" aria-pressed={mode===key} key={key} onClick={()=>setMode(key)}>{t("aura."+key)}</button>)}
+        <button type="button" className="lce-chip" aria-label={t("settings.about")} onClick={()=>setSettingsOpen(true)}>ⓘ</button>
+      </nav>
+      {mode==="native"&&<TypeFilter active={filter} onChange={setFilter} counts={counts} t={t} />}
 
       {(error ?? actionError) && (
         <ErrorBanner
@@ -291,7 +299,7 @@ export default function App() {
         <div className="flex h-full items-center justify-center px-8 text-center text-[var(--lce-muted)]">
           {t("error.unsupported")} — run <code className="mx-1">npm run tauri:dev</code>
         </div>
-      ) : showEmpty ? (
+      ) : mode!=="native" ? <ContextPanel query={query} mode={mode} t={t}/> : showEmpty ? (
         <EmptyState
           mode="empty"
           indexReady={indexStatus?.ready ?? true}
@@ -320,7 +328,7 @@ export default function App() {
         />
       )}
 
-      <StatusBar response={response} indexStatus={indexStatus} t={t} />
+      {mode==="native"&&<StatusBar response={response} indexStatus={indexStatus} t={t} />}
 
       {menu && (
         <ContextMenu

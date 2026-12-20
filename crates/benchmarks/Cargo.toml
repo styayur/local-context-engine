@@ -1,6 +1,6 @@
 [package]
 name = "lce-benchmarks"
-description = "Criterion benchmarks for the Local Context Engine search core"
+description = "Criterion benchmarks for the AnamaAura search core"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -27,11 +27,18 @@ harness = false
 name = "accelerators"
 harness = false
 
+[[bin]]
+name = "retrieval_experiments"
+path = "src/bin/retrieval_experiments.rs"
+
 [dependencies]
 search-core.workspace = true
 query-dsl.workspace = true
 ranking.workspace = true
 windows-files.workspace = true
+lce-content = { workspace = true, features = ["experiments"] }
+serde.workspace = true
+serde_json.workspace = true
 
 [dev-dependencies]
 criterion = { version = "0.5", features = ["html_reports"] }

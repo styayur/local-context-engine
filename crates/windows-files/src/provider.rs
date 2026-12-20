@@ -110,6 +110,7 @@ struct Runtime {
 #[derive(Debug)]
 pub struct FileProvider {
     config: Mutex<IndexConfig>,
+    lifecycle: Mutex<()>,
     requested_backend: IndexBackend,
     runtime: RwLock<Runtime>,
     cache_path: PathBuf,
@@ -134,7 +135,19 @@ impl FileProvider {
             last_report: None,
         };
 
-        if let Ok(Some(index)) = persist::load(&cache_path) {
+        if let Some(index) = (!config.volumes.is_empty())
+            .then(|| persist::load(&cache_path).ok().flatten())
+            .flatten()
+            .filter(|index| {
+                index.volumes
+                    == config
+                        .volumes
+                        .iter()
+                        .map(VolumeSpec::label)
+                        .collect::<Vec<_>>()
+                    && (backend == IndexBackend::Auto || index.backend == backend.as_str())
+            })
+        {
             let backend = index.backend.clone();
             let volumes = index.volumes.clone();
             let (store, accelerators, journals) = index.into_parts();
@@ -150,6 +163,7 @@ impl FileProvider {
 
         Self {
             config: Mutex::new(config),
+            lifecycle: Mutex::new(()),
             requested_backend: backend,
             runtime: RwLock::new(runtime),
             cache_path,
@@ -178,7 +192,20 @@ impl FileProvider {
 
     /// Replace the configuration. The next rebuild uses it.
     pub fn set_config(&self, config: IndexConfig) {
+        let _lifecycle = self.lifecycle.lock().unwrap_or_else(|e| e.into_inner());
         if let Ok(mut guard) = self.config.lock() {
+            if guard.volumes != config.volumes
+                || guard.include_directories != config.include_directories
+                || guard.max_entries != config.max_entries
+            {
+                if let Ok(mut state) = self.runtime.write() {
+                    state.ready = false;
+                    state.index = IndexState::empty();
+                    state.journals = JournalRegistry::new();
+                    state.volumes.clear();
+                    state.last_report = None;
+                }
+            }
             *guard = config;
         }
     }
@@ -282,20 +309,15 @@ impl FileProvider {
 
     /// Build the index from scratch with the configured backend.
     pub fn rebuild(&self) -> Result<IndexReport, LceError> {
+        let _lifecycle = self.lifecycle.lock().unwrap_or_else(|e| e.into_inner());
         let config = self
             .config
             .lock()
             .map(|guard| guard.clone())
             .unwrap_or_default();
-        let config = IndexConfig {
-            volumes: if config.volumes.is_empty() {
-                list_volumes()
-            } else {
-                config.volumes.clone()
-            },
-            ..config
-        };
-
+        if config.volumes.is_empty() {
+            return Ok(scan::build_store(&config).1);
+        }
         let (store, journals, report) = self.build_store(&config)?;
         self.install(store, journals, &report);
         self.persist()?;
@@ -442,6 +464,7 @@ impl FileProvider {
     /// A scan-built index has no journal, so this reports "nothing to do"
     /// rather than pretending it refreshed something.
     pub fn update(&self) -> Result<Option<mft::UpdateReport>, LceError> {
+        let _lifecycle = self.lifecycle.lock().unwrap_or_else(|e| e.into_inner());
         let config = self.config();
         if config.volumes.is_empty() {
             return Ok(None);

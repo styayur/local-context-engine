@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    local_context_engine_desktop_lib::run();
+    anamaaura_desktop_lib::run();
 }

@@ -1,0 +1,6 @@
+#[path = "main.rs"]
+mod entry;
+
+fn main() -> std::process::ExitCode {
+    entry::main()
+}

@@ -19,10 +19,10 @@ use windows_sys::Win32::System::Services::{
 /// Internal service name. Registered under this key in the SCM database.
 pub const SERVICE_NAME: &str = "lce-index-service";
 /// Display name shown in `services.msc`.
-pub const DISPLAY_NAME: &str = "Local Context Engine Index Service";
+pub const DISPLAY_NAME: &str = "AnamaAura Index Service";
 /// Description shown next to the display name.
 pub const DESCRIPTION: &str =
-    "Owns the NTFS MFT and USN change journals for Local Context Engine so the desktop, CLI and MCP front ends can run without administrator rights.";
+    "Owns the NTFS MFT and USN change journals for AnamaAura so the desktop, CLI and MCP front ends can run without administrator rights.";
 
 const SC_MANAGER_ALL_ACCESS: u32 = 0x000F_003F;
 const SERVICE_ALL_ACCESS: u32 = 0x000F_01FF;
@@ -408,7 +408,7 @@ mod tests {
         // Changing these breaks every installed service, so they are asserted
         // rather than left to drift.
         assert_eq!(SERVICE_NAME, "lce-index-service");
-        assert!(DISPLAY_NAME.contains("Local Context Engine"));
+        assert!(DISPLAY_NAME.contains("AnamaAura"));
     }
 
     #[test]

@@ -52,7 +52,7 @@ fn main() {
 
 fn print_usage() {
     println!(
-        "lce-index-service — privileged Local Context Engine index service\n\n\
+        "lce-index-service — privileged AnamaAura index service\n\n\
          USAGE:\n  \
            lce-index-service                 run as a Windows service (SCM entry point)\n  \
            lce-index-service --console       run in the foreground on the default pipe\n  \

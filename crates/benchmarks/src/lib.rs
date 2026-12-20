@@ -1,4 +1,4 @@
-//! Shared fixtures for the Local Context Engine benchmarks.
+//! Shared fixtures for the AnamaAura benchmarks.
 //!
 //! The generated corpus is deterministic: the same seed always produces the
 //! same one million names, so a benchmark number can be compared across

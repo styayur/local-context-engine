@@ -1,6 +1,6 @@
 [package]
 name = "search-core"
-description = "Core entity model, query model and search engine traits for Local Context Engine"
+description = "Core entity model, query model and search engine traits for AnamaAura"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

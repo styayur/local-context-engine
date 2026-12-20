@@ -1,4 +1,4 @@
-//! `localsearch` — the command line front end.
+//! `anamaaura` — the command line front end.
 //!
 //! The CLI exists for three audiences: people who live in a terminal, scripts
 //! and CI that need machine-readable output, and AI agents that want a cheap
@@ -27,20 +27,20 @@ use render::{print_index_status, print_report, Renderer};
 /// Rust core. Nothing leaves your machine.
 #[derive(Debug, Parser)]
 #[command(
-    name = "localsearch",
+    name = "anamaaura",
     version,
     about = "Millisecond, offline-first search over your local system",
-    long_about = "Local Context Engine compiles natural language or the Local Search DSL into a \
+    long_about = "AnamaAura compiles natural language or the Local Search DSL into a \
 structured query, then answers it from a deterministic Rust search core. \
 No network, no telemetry, no model on the hot path.",
     after_help = "EXAMPLES:\n  \
-localsearch vscode\n  \
-localsearch \"type:file ext:rs modified:<24h\"\n  \
-localsearch \"正在运行的 python\"\n  \
-localsearch --type process node\n  \
-localsearch --json vscode\n  \
-localsearch --index-status\n  \
-localsearch --rebuild-index"
+anamaaura vscode\n  \
+anamaaura \"type:file ext:rs modified:<24h\"\n  \
+anamaaura \"正在运行的 python\"\n  \
+anamaaura --type process node\n  \
+anamaaura --json vscode\n  \
+anamaaura --index-status\n  \
+anamaaura --rebuild-index"
 )]
 struct Cli {
     /// Search terms: plain text, natural language, or Local Search DSL.
@@ -120,7 +120,7 @@ struct Cli {
     verbose: u8,
 }
 
-fn main() -> ExitCode {
+pub fn main() -> ExitCode {
     let cli = Cli::parse();
     init_tracing(cli.verbose);
 
@@ -221,7 +221,7 @@ fn run(cli: &Cli) -> Result<ExitCode, LceError> {
     let input = cli.query.join(" ");
     if input.trim().is_empty() {
         return Err(LceError::Search(search_core::SearchError::InvalidQuery {
-            reason: "no query given; try `localsearch vscode` or `localsearch --help`".into(),
+            reason: "no query given; try `anamaaura vscode` or `anamaaura --help`".into(),
         }));
     }
 

@@ -1,6 +1,6 @@
 //! # `search-core`
 //!
-//! The single source of truth for the Local Context Engine data model.
+//! The single source of truth for the AnamaAura data model.
 //!
 //! Everything that can be searched is normalised into [`LocalEntity`], every
 //! search goes through [`SearchQuery`], and every search produces a

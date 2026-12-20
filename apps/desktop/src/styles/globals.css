@@ -219,3 +219,13 @@ button:focus-visible {
     transition: none !important;
   }
 }
+.aura-tabs { display:flex; gap:6px; padding:6px 16px; flex-wrap:wrap }
+.aura-tabs button[aria-pressed=true] { color:var(--lce-accent); background:var(--lce-accent-soft) }
+.aura-tabs button:last-child { margin-left:auto }
+.aura-field { display:block; width:100%; border:1px solid var(--lce-border); background:var(--lce-bg); padding:8px; margin-top:6px; border-radius:7px; font:12px Consolas,monospace }
+.aura-context { flex:1; overflow:auto; padding:12px 20px; font-size:13px; overflow-wrap:anywhere }
+.aura-line,.aura-result div,.aura-detail span { color:var(--lce-muted); font-size:12px }
+.aura-result { display:block; text-align:left; border-bottom:1px solid var(--lce-border); width:100%; padding:12px 8px }
+.aura-result:enabled:hover { background:var(--lce-accent-soft) }
+.aura-detail { padding:14px; background:var(--lce-bg); border-radius:8px; margin-bottom:14px }
+.aura-detail h3 { font-size:18px; margin:6px 0 }

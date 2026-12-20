@@ -89,4 +89,4 @@ jobs:
 
       - name: Check the Tauri crate
         working-directory: .
-        run: cargo check -p local-context-engine-desktop
+        run: cargo check -p anamaaura-desktop

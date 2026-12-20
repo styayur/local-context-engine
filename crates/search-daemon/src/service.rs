@@ -94,7 +94,13 @@ impl SearchService {
         let files = Arc::new(FileProvider::new(
             settings.index_config(),
             settings.index_backend,
-            "default",
+            format!(
+                "aura-{}-{}-{}-{}",
+                settings.index_backend.as_str(),
+                settings.indexed_drives.iter().collect::<String>(),
+                settings.include_directories,
+                settings.max_index_entries
+            ),
         ));
         Self {
             files,

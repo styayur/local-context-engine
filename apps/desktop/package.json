@@ -1,9 +1,9 @@
 {
-  "name": "local-context-engine-desktop",
+  "name": "anamaaura-desktop",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
-  "description": "Local Context Engine desktop shell (Tauri 2 + React + TypeScript)",
+  "description": "AnamaAura desktop shell (Tauri 2 + React + TypeScript)",
   "license": "MPL-2.0",
   "scripts": {
     "dev": "vite",
