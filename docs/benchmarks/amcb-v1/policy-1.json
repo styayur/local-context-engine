@@ -1,0 +1,1811 @@
+{
+  "revision": "afa4b0f7b52160a1e8bb4c70f3ba146dc9cb1c3f",
+  "binary_sha256": "ab64201b17669cdb2132d4444a868607d46a317cb891d925e09c8293fc8353ae",
+  "started": "2026-12-20T15:46:38.493Z",
+  "tokenizer": "js-tiktoken 1.0.21 o200k_base",
+  "fixture": "100 files of 32 lines across 10 projects",
+  "sdk": "1.32.3",
+  "baseline": "Filesystem MCP 1.0.0",
+  "samples": [
+    {
+      "i": 0,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 1156.5514000000003,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 0,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 29.669699999998556,
+      "calls": 1,
+      "input": 22,
+      "output": 133
+    },
+    {
+      "i": 1,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 22.182099999998172,
+      "calls": 1,
+      "input": 22,
+      "output": 133
+    },
+    {
+      "i": 1,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 878.0406000000003,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 2,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 1744.348699999995,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 2,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 22.742400000002817,
+      "calls": 1,
+      "input": 22,
+      "output": 133
+    },
+    {
+      "i": 3,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 23.836600000002363,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 3,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 217.02049999999872,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 4,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 73.52649999999994,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 4,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.769700000004377,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 5,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 34.40639999999985,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 5,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 730.7545000000027,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 6,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 656.4381000000067,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 6,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 22.891200000005483,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 7,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 23.552499999997963,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 7,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 258.7523000000001,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 8,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 164.33090000000084,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 8,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 20.735899999999674,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 9,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.918600000004517,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 9,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 261.53890000000683,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 10,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 1118.5328000000009,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 10,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 28.781999999999243,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 11,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 27.531199999997625,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 11,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 893.0060000000012,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 12,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 72.17439999999624,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 12,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 20.325800000005984,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 13,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.176299999999173,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 13,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 127.64639999999781,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 14,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 181.9571999999971,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 14,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.180899999999383,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 15,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 27.112099999998463,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 15,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 95.16080000000511,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 16,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 89.51529999999912,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 16,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.412100000001374,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 17,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.836999999999534,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 17,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 80.65739999999641,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 18,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 65.64140000000043,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 18,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.820200000001932,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 19,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.65219999999681,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 19,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 70.64549999999872,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 20,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 94.1756000000023,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 20,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 22.72989999999845,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 21,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 20.774499999999534,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 21,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 63.021600000000035,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 22,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 53.04819999999745,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 22,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 22.78480000000127,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 23,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 21.92399999999907,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 23,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 62.83499999999913,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 24,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 75.26080000000366,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 24,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 21.831700000002456,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 25,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.74199999999837,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 25,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 162.36409999999887,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 26,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 89.17420000000129,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 26,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.795700000002398,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 27,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 21.586599999995087,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 27,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 56.74859999999899,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 28,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 45.76170000000275,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 28,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.83650000000489,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 29,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.05279999999766,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 29,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 57.209499999997206,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 30,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 58.333599999998114,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 30,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.791599999996834,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 31,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 15.663399999997637,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 31,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 43.16400000000431,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 32,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 84.2271000000037,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 32,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.416199999999662,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 33,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.286999999996624,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 33,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 42.568099999996775,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 34,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 68.13100000000122,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 34,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 23.156599999994796,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 35,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 22.75409999999829,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 35,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 160.59799999999814,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 36,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 384.3322999999946,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 36,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.81659999999829,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 37,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 20.328300000001036,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 37,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 61.84700000000157,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 38,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 47.11099999999715,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 38,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.051100000004226,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 39,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.418499999999767,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 39,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 82.12389999999868,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 40,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 48.13459999999759,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 40,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.39589999999589,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 41,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.19170000000304,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 41,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 68.3798999999999,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 42,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 81.44980000000214,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 42,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.39140000000043,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 43,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.037499999998545,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 43,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 57.924299999998766,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 44,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 56.800499999997555,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 44,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.501499999998487,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 45,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.267100000004575,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 45,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 45.4036999999953,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 46,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 51.432300000000396,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 46,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.376899999995658,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 47,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.97040000000561,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 47,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 54.81949999999779,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 48,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 55.554400000000896,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 48,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 14.992700000002515,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 49,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 13.743399999999383,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 49,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 95.89489999999932,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 50,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 54.1333999999988,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 50,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 13.640399999996589,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 51,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 13.699500000002445,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 51,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 32.50469999999768,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 52,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 31.370499999997264,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 52,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 11.221900000004098,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 53,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 13.479299999999057,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 53,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 33.275000000001455,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 54,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 34.00989999999729,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 54,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 15.633900000000722,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 55,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 15.423599999994622,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 55,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 33.414599999996426,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 56,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 33.32540000000154,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 56,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 15.919499999996333,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 57,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 15.814599999997881,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 57,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 43.95400000000518,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 58,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 42.54300000000512,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 58,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.499799999997776,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 59,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 14.809500000003027,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 59,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 32.76460000000225,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 60,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 35.89969999999448,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 60,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.352700000003097,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 61,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 13.480300000002899,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 61,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 47.7387000000017,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 62,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 47.99789999999484,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 62,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.41229999999632,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 63,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 21.268499999998312,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 63,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 126.48410000000149,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 64,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 64.42379999999685,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 64,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.146600000000035,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 65,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.456000000005588,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 65,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 180.75190000000293,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 66,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 106.53520000000572,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 66,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.795399999995425,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 67,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.82180000000517,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 67,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 114.96079999999347,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 68,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 204.2540999999983,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 68,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.640999999995984,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 69,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.3153999999995,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 69,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 115.28510000000097,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 70,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 362.63329999999405,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 70,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 21.079799999999523,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 71,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.21240000000398,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 71,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 98.71540000000095,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 72,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 1206.1956000000064,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 72,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 22.376900000002934,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 73,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 25.681600000003527,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 73,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 213.61809999999969,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 74,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 63.11970000000292,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 74,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.47690000000148,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 75,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 20.966099999997823,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 75,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 159.01239999999962,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 76,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 68.87389999999868,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 76,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.26589999999851,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 77,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 22.57600000000093,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 77,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 157.19980000000214,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 78,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 117.45520000000397,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 78,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.673600000001898,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 79,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.78399999999965,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 79,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 336.10919999999896,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 80,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 67.62779999999475,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 80,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 20.73109999999724,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 81,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.2329000000027,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 81,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 1054.4905999999974,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 82,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 207.9331999999995,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 82,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 21.970099999998638,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 83,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 20.892800000001444,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 83,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 79.85719999999856,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 84,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 339.6348999999973,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 84,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.344700000001467,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 85,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 21.308799999998882,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 85,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 430.9772000000012,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 86,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 40.51610000000073,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 86,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.81989999999496,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 87,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 13.2641999999978,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 87,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 46.35290000000532,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 88,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 55.782399999996414,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 88,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.779999999998836,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 89,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.416799999999057,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 89,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 52.45010000000184,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 90,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 36.71429999999964,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 90,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 14.915499999995518,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 91,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.692199999997683,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 91,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 68.57660000000033,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 92,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 48.47119999999995,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 92,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 15.89079999999376,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 93,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.494499999993423,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 93,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 104.41410000000178,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 94,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 50.3156999999992,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 94,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 19.782500000001164,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 95,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 16.570699999996577,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 95,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 68.80679999999847,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 96,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 274.7100999999966,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 96,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 20.069499999997788,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 97,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 18.70470000000205,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 97,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 277.5005000000019,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 98,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 125.08009999999922,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    },
+    {
+      "i": 98,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 17.511099999996077,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 99,
+      "server": "AnamaAura",
+      "hit": true,
+      "ms": 27.765299999999115,
+      "calls": 1,
+      "input": 22,
+      "output": 134
+    },
+    {
+      "i": 99,
+      "server": "Filesystem MCP",
+      "hit": false,
+      "ms": 111.02980000000389,
+      "calls": 1,
+      "input": 33,
+      "output": 3
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # AMCB v1 · Windows · 20 December 2026
 
+[Fixed retrieval policy comparison and native process check](POLICY.md)
+
 ## Scope and provenance
 
 The production binary in [latest.json](latest.json) was compiled from `38e72d9f036802df082fc847aed6609cc9f53eec` (binary SHA256 in that file). Windows 11 Home Chinese build 26300, AMD Ryzen 7 H 255 with Radeon 780M, 23,872,232 KiB visible RAM, KY3000-512GB SSD. Windows GNU stable Rust 1.100.1, release profile, Node 22.24.0, Python 3.15.2 and ripgrep 16.0.0. This local test is distinct from Windows MSVC installer qualification. Other workloads may be active. Each P95 below uses nearest rank and retains misses.
