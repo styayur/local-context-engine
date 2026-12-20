@@ -1,0 +1,811 @@
+{
+  "checkout": "d91aa78a5af1214ec1c6486a800dc6f5b46ab829",
+  "started_utc": "2026-12-20T16:09:53Z",
+  "sha256": {
+    "anamaaura-mcp.exe": "ab64201b17669cdb2132d4444a868607d46a317cb891d925e09c8293fc8353ae",
+    "everything.exe": "f191f756996a14a11e5445fa7103d302efd510cf2fbf920e6c0c8ed51d512e36",
+    "osqueryi.exe": "3df132e4531bfd4e897f5768b272cc0360045c9777cdfc147073e395d2e1d295"
+  },
+  "samples": [
+    {
+      "index": 0,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 1076.6681
+    },
+    {
+      "index": 0,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 2215.0412
+    },
+    {
+      "index": 0,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 513.8148
+    },
+    {
+      "index": 0,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 298.0418
+    },
+    {
+      "index": 0,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 61.9756
+    },
+    {
+      "index": 1,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 284.0264
+    },
+    {
+      "index": 1,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 31.2249
+    },
+    {
+      "index": 1,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 50.4701
+    },
+    {
+      "index": 1,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 113.8217
+    },
+    {
+      "index": 1,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 323.7289
+    },
+    {
+      "index": 2,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 33.8331
+    },
+    {
+      "index": 2,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 43.8712
+    },
+    {
+      "index": 2,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 285.2825
+    },
+    {
+      "index": 2,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 358.5465
+    },
+    {
+      "index": 2,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 80.0954
+    },
+    {
+      "index": 3,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 49.4715
+    },
+    {
+      "index": 3,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 370.6594
+    },
+    {
+      "index": 3,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 81.2771
+    },
+    {
+      "index": 3,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 107.528
+    },
+    {
+      "index": 3,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 355.5932
+    },
+    {
+      "index": 4,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 363.1157
+    },
+    {
+      "index": 4,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 37.6464
+    },
+    {
+      "index": 4,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 60.5761
+    },
+    {
+      "index": 4,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 352.9482
+    },
+    {
+      "index": 4,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 60.8035
+    },
+    {
+      "index": 5,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 32.8366
+    },
+    {
+      "index": 5,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 39.4882
+    },
+    {
+      "index": 5,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 279.8379
+    },
+    {
+      "index": 5,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 70.4311
+    },
+    {
+      "index": 5,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 319.8307
+    },
+    {
+      "index": 6,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 45.9241
+    },
+    {
+      "index": 6,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 487.6859
+    },
+    {
+      "index": 6,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 49.623
+    },
+    {
+      "index": 6,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 418.7962
+    },
+    {
+      "index": 6,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 793.5256
+    },
+    {
+      "index": 7,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 733.1385
+    },
+    {
+      "index": 7,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 119.8879
+    },
+    {
+      "index": 7,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 164.1938
+    },
+    {
+      "index": 7,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 200.3705
+    },
+    {
+      "index": 7,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 326.529
+    },
+    {
+      "index": 8,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 74.4634
+    },
+    {
+      "index": 8,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 88.5499
+    },
+    {
+      "index": 8,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 623.5414
+    },
+    {
+      "index": 8,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 954.6722
+    },
+    {
+      "index": 8,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 202.1412
+    },
+    {
+      "index": 9,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 56.4495
+    },
+    {
+      "index": 9,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 321.4768
+    },
+    {
+      "index": 9,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 47.9889
+    },
+    {
+      "index": 9,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 141.236
+    },
+    {
+      "index": 9,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 420.9345
+    },
+    {
+      "index": 10,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 233.284
+    },
+    {
+      "index": 10,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 155.5535
+    },
+    {
+      "index": 10,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 109.2712
+    },
+    {
+      "index": 10,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 777.7146
+    },
+    {
+      "index": 10,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 1173.5136
+    },
+    {
+      "index": 11,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 563.1177
+    },
+    {
+      "index": 11,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 126.1247
+    },
+    {
+      "index": 11,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 372.8472
+    },
+    {
+      "index": 11,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 234.2403
+    },
+    {
+      "index": 11,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 440.2787
+    },
+    {
+      "index": 12,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 81.223
+    },
+    {
+      "index": 12,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 408.232
+    },
+    {
+      "index": 12,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 115.1462
+    },
+    {
+      "index": 12,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 432.9664
+    },
+    {
+      "index": 12,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 284.6309
+    },
+    {
+      "index": 13,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 355.3423
+    },
+    {
+      "index": 13,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 66.0712
+    },
+    {
+      "index": 13,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 64.6561
+    },
+    {
+      "index": 13,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 132.3438
+    },
+    {
+      "index": 13,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 160.4962
+    },
+    {
+      "index": 14,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 61.0484
+    },
+    {
+      "index": 14,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 88.4882
+    },
+    {
+      "index": 14,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 399.3614
+    },
+    {
+      "index": 14,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 397.6077
+    },
+    {
+      "index": 14,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 174.7013
+    },
+    {
+      "index": 15,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 64.9317
+    },
+    {
+      "index": 15,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 365.0265
+    },
+    {
+      "index": 15,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 75.201
+    },
+    {
+      "index": 15,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 164.2399
+    },
+    {
+      "index": 15,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 371.9674
+    },
+    {
+      "index": 16,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 340.5564
+    },
+    {
+      "index": 16,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 56.4158
+    },
+    {
+      "index": 16,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 56.9339
+    },
+    {
+      "index": 16,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 159.4677
+    },
+    {
+      "index": 16,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 123.12
+    },
+    {
+      "index": 17,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 49.6158
+    },
+    {
+      "index": 17,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 61.8802
+    },
+    {
+      "index": 17,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 371.6667
+    },
+    {
+      "index": 17,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 124.3594
+    },
+    {
+      "index": 17,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 407.2218
+    },
+    {
+      "index": 18,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 69.8089
+    },
+    {
+      "index": 18,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 326.3596
+    },
+    {
+      "index": 18,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 48.8936
+    },
+    {
+      "index": 18,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 369.424
+    },
+    {
+      "index": 18,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 98.4542
+    },
+    {
+      "index": 19,
+      "case": "filename",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 313.3913
+    },
+    {
+      "index": 19,
+      "case": "filename",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 40.2371
+    },
+    {
+      "index": 19,
+      "case": "filename",
+      "tool": "Everything EFU",
+      "hit": true,
+      "error": null,
+      "ms": 49.3748
+    },
+    {
+      "index": 19,
+      "case": "tcp_owner",
+      "tool": "AnamaAura MCP",
+      "hit": true,
+      "error": null,
+      "ms": 88.5137
+    },
+    {
+      "index": 19,
+      "case": "tcp_owner",
+      "tool": "osqueryi",
+      "hit": true,
+      "error": null,
+      "ms": 317.7581
+    }
+  ]
+}

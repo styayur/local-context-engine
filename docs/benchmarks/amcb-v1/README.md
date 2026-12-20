@@ -35,7 +35,7 @@ The planner [probe](../../../crates/benchmarks/examples/planner_probe.rs) genera
 
 ### Comparisons and gaps
 
-The [TypeScript SDK comparison](../../../scripts/sdk-compare.mjs) uses the same 20 unique filenames in a separate temporary corpus with one client per server. Each result must include the expected absolute path. [Compatibility alias](latest-alias.json) repeats the comparison. Filesystem MCP returns paths and AnamaAura includes structured evidence. The ripgrep trial seeks the same 20 source lines using a new CLI process per search. Cold startup, protocol overhead and output differences prevent combining these into a ranking. No Everything CLI or osqueryi was available. No live model A/B, actual model token counts, network trace or completed continuous 24-hour result is claimed. Bytes and tool calls are measured separately. The zero-hit denial checks cover only their fixtures.
+The [TypeScript SDK comparison](../../../scripts/sdk-compare.mjs) uses the same 20 unique filenames in a separate temporary corpus with one client per server. Each result must include the expected absolute path. [Compatibility alias](latest-alias.json) repeats the comparison. Filesystem MCP returns paths and AnamaAura includes structured evidence. The ripgrep trial seeks the same 20 source lines using a new CLI process per search. Cold startup, protocol overhead and output differences prevent combining these into a ranking. A [separate cold-process trial](NATIVE.md) tests Everything portable file-list export and osqueryi alongside the same AnamaAura executable. No live model A/B, actual model token counts, network trace or completed continuous 24-hour result is claimed. Bytes and tool calls are measured separately. The zero-hit denial checks cover only their fixtures.
 
 ## Reproduce from repository root on Windows
 
@@ -58,6 +58,8 @@ python scripts/amcb.py target/release/anamaaura-mcp.exe --out target/soak.json -
 [Four variants](experimental.txt) use the [frozen corpus and qrels](../../../crates/benchmarks/retrieval/). Only the first two lines containing machine-specific paths were removed. This is a nine-document, eight-query research run. BM25 and BM25 plus hashed character-bigram cosine both achieve 1.000 success@1 and 1.000 Recall@5 on non-empty qrels. Deduplication, freshness checks and a three-document, 2,000-byte budget yield 0.917 Recall@5. The hybrid returned irrelevant material on q7. All four miss q8's synonym. Character overlap is a lexical heuristic. There is no production embedding or semantic tool.
 
 ## Component decisions
+
+[Optional CPU experiment](OPTIONAL.md) follows the initial review with measured Python bindings, a pinned multilingual encoder and raw samples.
 
 | Candidate | Fit and evaluation boundary |
 |---|---|
