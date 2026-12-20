@@ -1,88 +1,47 @@
-# Local Context Engine
+# AnamaAura
 
-Offline Windows search and local stdio MCP for files, applications, processes, services and windows.
+**Perceive the machine.** A local-first machine context engine for AI agents.
 
-[简体中文](README.zh-CN.md) · [Download v0.2.0](https://github.com/styayur/local-context-engine/releases/tag/v0.2.0) · [Documentation](docs/README.md)
+[简体中文](README.zh-CN.md) · [Guide](docs/README.md) · [Windows downloads](https://github.com/styayur/AnamaAura/releases/latest) · [Project site](https://styayur.github.io/AnamaAura/)
 
-**Alpha.** The published Windows build is v0.2.0. The v1.0.0 candidate is unreleased. Main may include later changes. Independent installation, upgrade and long-term usage still need validation.
+**v0.3.0 Anamorphosis is in development.** The published [v0.2.0 Windows packages](https://github.com/styayur/AnamaAura/releases/tag/v0.2.0) use the Local Context Engine name. Verify their SHA256SUMS.txt before running. In that older release an empty drive list scans all fixed drives. Review the scope before using it.
 
-## Search on Windows
+## Build on Windows x64
 
-Download the [Windows x64 portable ZIP](https://github.com/styayur/local-context-engine/releases/download/v0.2.0/local-context-engine-windows-x64-v0.2.0.zip) or [desktop installer](https://github.com/styayur/local-context-engine/releases/download/v0.2.0/local-context-engine-desktop-v0.2.0-setup.exe). Compare your file with [SHA256SUMS.txt](https://github.com/styayur/local-context-engine/releases/download/v0.2.0/SHA256SUMS.txt):
-
-```powershell
-Get-FileHash .\local-context-engine-windows-x64-v0.2.0.zip -Algorithm SHA256
-```
-
-Before the first file search, review [index scope](docs/INDEXING.md): an empty `indexedDrives` setting selects all fixed local volumes, up to the entry limit. A `path:` filter restricts results, not collection. With clients closed, edit `%LOCALAPPDATA%\LocalContextEngine\settings.json` to select drives. If it does not exist, create that directory and a UTF-8 JSON file; this example selects only C. For an existing file, change only `indexedDrives` and preserve other settings:
-
-```json
-{"indexedDrives": ["C"]}
-```
-
-Use valid JSON; an unreadable or invalid settings file falls back to defaults. Restart clients, and rebuild an existing index after changing scope. Back up settings and optional `%LOCALAPPDATA%\LocalContextEngine\usage.json` to preserve preferences; the index is rebuildable local metadata.
-
-Extract the portable archive. In PowerShell, open the directory containing `localsearch.exe` and run:
+Install current stable Rust MSVC and Visual Studio C++ Build Tools. From PowerShell run
 
 ```powershell
-.\localsearch.exe --help
-.\localsearch.exe --providers
-.\localsearch.exe --backend scan "type:file ext:pdf"
-.\localsearch.exe --explain "ext:pdf report"
-.\localsearch.exe "type:process python"
-.\localsearch.exe --index-status
-```
-
-The scan backend does not require the optional privileged service. Search returns `0` for results, `1` for a valid query with no matches, and `2` for an operation that could not complete. Provider availability depends on Windows permissions; live results and relative-time filters change with the system. See the [DSL reference](docs/DSL.md) and [indexing guide](docs/INDEXING.md).
-
-For the desktop package, run the installer, then launch **Local Context Engine**. It requires WebView2 and acceptance on your actual Windows installation. Build success alone does not establish that its window renders and searches correctly.
-
-## Build current source
-
-Use Windows x64, a current stable Rust MSVC toolchain and Visual Studio C++ Build Tools. For the desktop, also use Node.js 22 (CI), npm and WebView2.
-
-```powershell
-git clone https://github.com/styayur/local-context-engine.git
-cd local-context-engine
+git clone https://github.com/styayur/AnamaAura
+cd AnamaAura
 cargo build --release --locked
-.\target\release\localsearch.exe --help
+.\target\release\anamaaura.exe --index-status
+.\target\release\anamaaura.exe --json "type:process cargo"
 ```
 
-These commands build the current default branch, not the published v0.2.0 tag. Default Cargo members include the CLI and MCP server but exclude the desktop stack. Desktop packaging and output paths are documented in [Development](docs/DEVELOPMENT.md).
+The CLI supports the [DSL](docs/DSL.md), English and Chinese rule-based queries, and legacy `localsearch.exe` syntax. Exit codes are 0 for hits, 1 for no matches and 2 for failure. For the desktop use Node 22, npm and WebView2. Run `npm ci --prefix apps/desktop` and `npm run tauri:dev --prefix apps/desktop`.
 
-To launch the desktop from source, run `npm ci` then `npm run tauri:dev` in `apps/desktop`; Tauri opens the native window and starts its development server.
+## Give access deliberately
 
-## Connect an MCP client
-
-After building, `target/release/localsearch-mcp.exe` serves MCP over local stdio. Replace the example path with its absolute path in your client's configuration:
+Both file scopes start empty in v0.3. Close clients, back up existing settings and edit only the relevant fields in `%LOCALAPPDATA%\LocalContextEngine\settings.json` (UTF-8). You can also use Desktop → Settings → Index. For example
 
 ```json
-{
-  "mcpServers": {
-    "localsearch": {
-      "command": "C:\\tools\\lce\\localsearch-mcp.exe"
-    }
-  }
-}
+{"indexedDrives":[],"contentRoots":["D:\\Projects\\example"],"indexBackend":"scan"}
 ```
 
-See [MCP tools and protocol examples](docs/MCP.md) for `search_system`, `compile_query` and other tools. Search itself is local; your MCP client or model may forward results to another service, under its own privacy settings.
+- `contentRoots` authorizes project metadata **and matching text snippets**. Use dedicated working folders safe to share with your MCP client. No shell or model runs. Read [privacy limits](docs/SECURITY.md).
+- `indexedDrives` enables traditional drive-wide name and path indexing. Use explicit drive letters, restart and run `anamaaura --backend scan --rebuild-index`. Path filters only restrict results. Elevated [MFT/USN](docs/INDEXING.md) can reveal otherwise hidden names.
+- Legacy settings and usage files stay in place. Rebuild scope-specific metadata caches. Read [migration and acceptance](docs/RELEASE_PREPARATION.md) before upgrading or rolling back.
 
-Search accepts the [DSL](docs/DSL.md) and rule-based English and Chinese queries. No account or model service is required. The [file query planner](docs/QUERY_ENGINE.md) narrows candidates before verification. Broad queries can still scan. See the [architecture](docs/ARCHITECTURE.md) and [synthetic benchmarks](docs/BENCHMARKS.md).
+## Connect an agent
 
-## Known Limitations
+Use an absolute path in your client's local stdio configuration.
 
-- Windows is the supported runtime backend; Linux runtime support is not provided. Cargo declares Rust 1.82, but CI tests current stable rather than that minimum.
-- File search indexes names, paths and metadata, not file contents. Full-text search, semantic retrieval and model-backed query compilation are future work, not current capabilities.
-- The elevated MFT/USN service and desktop need validation across machines. Earlier blank-WebView behavior is not resolved by a successful build alone. Service ACLs, journal rollover, fallback and uninstall need deployment acceptance.
-- Cached paths, metadata, settings and optional usage history are sensitive local data. The elevated service can reveal filenames that a normal directory walk cannot list; it does not grant file-content access. Read [Security](docs/SECURITY.md) before enabling it on a shared machine.
+```json
+{"mcpServers":{"anamaaura":{"command":"C:\\tools\\anamaaura-mcp.exe"}}}
+```
 
-[Windows CI](.github/workflows/ci.yml) · [Documentation checks](docs/DOCUMENTATION_CHECKS.md) · [Release preparation](docs/RELEASE_PREPARATION.md)
+Try `search` with `{"kind":"port","query":"3000"}` for TCP ownership. Search for `{"kind":"workspace"}`, then pass a returned ID to `get_project_context`. Use `search_content` with `{"query":"compile","extension":"rs"}` to find a source line. The [MCP reference](docs/MCP.md) explains budgets, observation cursors, evidence and legacy client support.
 
-## Contributing
+The graph and text catalog are experimental. Git markers and observed file writes cannot establish uncommitted changes. Build tools may have no visible workspace. Text search is lexical. Model-backed semantic search is unavailable. [Benchmarks](docs/BENCHMARKS.md) cover synthetic workloads and retain unsuccessful results.
 
-Follow [CONTRIBUTING.md](CONTRIBUTING.md) and [Development](docs/DEVELOPMENT.md). Use [Issues](https://github.com/styayur/local-context-engine/issues) for reproducible bugs and [SECURITY.md](SECURITY.md) for vulnerabilities. Keep permission boundaries and English/Chinese capability statements aligned.
-
-## License
-
-The repository [LICENSE](LICENSE), Rust workspace and desktop package metadata declare **MPL-2.0**. [Third-party license notes](THIRD_PARTY_LICENSES.md) explain the correction of stale MIT metadata after the earlier MPL adoption. Historical versions retain their existing grants, and dependencies retain their own terms; release notice completeness remains a separate review item.
+[Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Windows CI](.github/workflows/ci.yml) · [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [MPL-2.0](LICENSE) · [Third-party notices](THIRD_PARTY_LICENSES.md)

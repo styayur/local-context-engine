@@ -14,4 +14,4 @@ Start with the [project overview](../README.md) or [简体中文](../README.zh-C
 | [MCP](MCP.md) | How can a local client query the engine? |
 | [Development](DEVELOPMENT.md) | How do I build, test and contribute? |
 | [Roadmap](ROADMAP.md) | What is Stable, Experimental or Future? |
-| [Release preparation](RELEASE_PREPARATION.md) | What blocks the v1.0.0 draft from publication? |
+| [Release preparation](RELEASE_PREPARATION.md) | How do I migrate and verify a release? |

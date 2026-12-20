@@ -1,0 +1,21 @@
+[package]
+name = "lce-content"
+description = "Bounded session-only text retrieval for AnamaAura"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[features]
+experiments = []
+
+[lints]
+workspace = true
+
+[dependencies]
+ignore = "0.4"
+windows-sys = { workspace = true, features = ["Win32_Foundation","Win32_Storage_FileSystem"] }
+serde.workspace = true
+serde_json.workspace = true

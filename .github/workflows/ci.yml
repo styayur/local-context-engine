@@ -33,17 +33,56 @@ jobs:
         with:
           workspaces: ". -> target"
 
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # originally v7, v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+
+      - name: Build embedded desktop assets for workspace tests
+        run: |
+          npm ci --prefix apps/desktop
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run build --prefix apps/desktop
+
       - name: Formatting
         run: cargo fmt --all -- --check
 
       - name: Lint
-        run: cargo clippy --all-targets --all-features -- -D warnings
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
 
       - name: Tests
-        run: cargo test
+        run: cargo test --workspace
 
       - name: Release build smoke test
-        run: cargo build --release
+        run: cargo build --release --locked
+
+      - name: Exercise service lifecycle in a disposable Windows environment
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (Get-Service -Name 'lce-index-service' -ErrorAction SilentlyContinue) { throw 'Expected a clean service database' }
+          $dir = Join-Path $env:ProgramFiles 'AnamaAura'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $exe = Join-Path $dir 'lce-index-service.exe'
+          Copy-Item target/release/lce-index-service.exe $exe
+          function Invoke-ServiceBinary([string] $Operation) {
+            $proc = Start-Process -FilePath $exe -ArgumentList $Operation -WindowStyle Hidden -Wait -PassThru
+            if ($proc.ExitCode) { throw "Service operation failed $Operation" }
+          }
+          Invoke-ServiceBinary install
+          try {
+            Invoke-ServiceBinary start
+            Start-Sleep -Seconds 3
+            $status = ./target/release/anamaaura.exe --json --service-status | ConvertFrom-Json
+            if (!$status.available -or $status.serviceVersion -ne '0.3.0') { throw 'Hello failed' }
+            Invoke-ServiceBinary stop
+            (Get-Service -Name 'lce-index-service').WaitForStatus('Stopped','00:00:20')
+          } finally {
+            Invoke-ServiceBinary uninstall
+          }
+          if (Get-Service -Name 'lce-index-service' -ErrorAction SilentlyContinue) { throw 'Service not removed' }
 
   desktop:
     name: Desktop shell
@@ -89,4 +128,13 @@ jobs:
 
       - name: Check the Tauri crate
         working-directory: .
-        run: cargo check -p local-context-engine-desktop
+        run: cargo check -p anamaaura-desktop
+
+      - name: Build and exercise the installed WebView2 application
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        run: npm run tauri:build
+      - name: Verify upgrade and removal on an isolated Windows runner
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        working-directory: .
+        shell: powershell
+        run: ./scripts/desktop-smoke.ps1

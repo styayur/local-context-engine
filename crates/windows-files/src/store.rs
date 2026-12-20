@@ -98,9 +98,37 @@ impl Default for FileRecord {
 pub struct FileStore {
     arena: Vec<u8>,
     records: Vec<FileRecord>,
+    // Derived, never serialized. One bit per hashed ASCII byte pair.
+    #[serde(skip)]
+    name_masks: Vec<u32>,
 }
 
 impl FileStore {
+    pub(crate) fn pair_mask(text: &str) -> u32 {
+        if !text.is_ascii() {
+            // Unicode lowercase can change byte length or introduce ASCII.
+            return u32::MAX;
+        }
+        text.as_bytes().windows(2).fold(0, |mask, pair| {
+            let a = u32::from(pair[0].to_ascii_lowercase());
+            let b = u32::from(pair[1].to_ascii_lowercase());
+            mask | (1 << ((a * 31 + b * 7) & 31))
+        })
+    }
+
+    pub(crate) fn rebuild_masks(&mut self) {
+        self.name_masks = (0..self.records.len())
+            .map(|id| Self::pair_mask(self.name(id as u32)))
+            .collect();
+    }
+
+    pub(crate) fn may_contain(&self, id: u32, required: u32) -> bool {
+        match self.name_masks.get(id as usize) {
+            Some(mask) => mask & required == required,
+            None => true,
+        }
+    }
+
     /// An empty store.
     #[must_use]
     pub fn new() -> Self {
@@ -110,6 +138,7 @@ impl FileStore {
     /// Reserve room for `entries` records.
     pub fn reserve(&mut self, entries: usize) {
         self.records.reserve(entries);
+        self.name_masks.reserve(entries);
         self.arena.reserve(entries * 24);
     }
 
@@ -144,6 +173,9 @@ impl FileStore {
     pub fn push(&mut self, record: FileRecord) -> u32 {
         let index = u32::try_from(self.records.len()).unwrap_or(u32::MAX);
         self.records.push(record);
+        if self.name_masks.len() == index as usize {
+            self.name_masks.push(Self::pair_mask(self.name(index)));
+        }
         index
     }
 
@@ -401,6 +433,10 @@ impl FileStore {
             record.name_len = name_len;
             record.ext_len = if record.is_directory() { 0 } else { ext_len };
             record.flags &= !FLAG_DELETED;
+            let mask = Self::pair_mask(self.name(index));
+            if let Some(slot) = self.name_masks.get_mut(index as usize) {
+                *slot = mask;
+            }
         }
     }
 
@@ -448,7 +484,9 @@ impl FileStore {
     /// Rough memory footprint in bytes, for the index panel.
     #[must_use]
     pub fn memory_bytes(&self) -> usize {
-        self.arena.capacity() + self.records.capacity() * std::mem::size_of::<FileRecord>()
+        self.name_masks.capacity() * std::mem::size_of::<u32>()
+            + self.arena.capacity()
+            + self.records.capacity() * std::mem::size_of::<FileRecord>()
     }
 
     /// Number of live directories in the store.
@@ -518,6 +556,25 @@ pub fn name_from_path(path: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn name_masks_are_conservative_after_rename_and_reload() {
+        let mut store = FileStore::new();
+        let root = store.push_root('C');
+        let id = store.push_entry(root, "README.md", 'C', false, 1, 0, 0, 0);
+        assert!(store.may_contain(id, FileStore::pair_mask("AdMe")));
+        assert!(!store.may_contain(id, FileStore::pair_mask("report")));
+        store.rename(id, "Report.pdf");
+        assert!(store.may_contain(id, FileStore::pair_mask("REPORT")));
+        let bytes = rmp_serde::to_vec(&store).unwrap();
+        let mut copy: FileStore = rmp_serde::from_slice(&bytes).unwrap();
+        assert!(copy.name_masks.is_empty());
+        assert!(copy.may_contain(id, FileStore::pair_mask("REPORT")));
+        copy.rebuild_masks();
+        assert!(copy.may_contain(id, FileStore::pair_mask("REPORT")));
+        copy.rename(id, "KELVIN.txt");
+        assert!(copy.may_contain(id, FileStore::pair_mask("kelvin")));
+    }
 
     #[test]
     fn record_layout_stays_compact() {

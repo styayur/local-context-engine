@@ -94,7 +94,13 @@ impl SearchService {
         let files = Arc::new(FileProvider::new(
             settings.index_config(),
             settings.index_backend,
-            "default",
+            format!(
+                "aura-{}-{}-{}-{}",
+                settings.index_backend.as_str(),
+                settings.indexed_drives.iter().collect::<String>(),
+                settings.include_directories,
+                settings.max_index_entries
+            ),
         ));
         Self {
             files,
@@ -139,10 +145,10 @@ impl SearchService {
                     detail: "settings lock was poisoned".into(),
                 });
             };
+            settings.save()?;
+            self.files.set_config(settings.index_config());
             *guard = settings.clone();
         }
-        self.files.set_config(settings.index_config());
-        settings.save()?;
         Ok(settings)
     }
 

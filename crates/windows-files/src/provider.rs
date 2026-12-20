@@ -110,6 +110,7 @@ struct Runtime {
 #[derive(Debug)]
 pub struct FileProvider {
     config: Mutex<IndexConfig>,
+    lifecycle: Mutex<()>,
     requested_backend: IndexBackend,
     runtime: RwLock<Runtime>,
     cache_path: PathBuf,
@@ -134,7 +135,19 @@ impl FileProvider {
             last_report: None,
         };
 
-        if let Ok(Some(index)) = persist::load(&cache_path) {
+        if let Some(index) = (!config.volumes.is_empty())
+            .then(|| persist::load(&cache_path).ok().flatten())
+            .flatten()
+            .filter(|index| {
+                index.volumes
+                    == config
+                        .volumes
+                        .iter()
+                        .map(VolumeSpec::label)
+                        .collect::<Vec<_>>()
+                    && (backend == IndexBackend::Auto || index.backend == backend.as_str())
+            })
+        {
             let backend = index.backend.clone();
             let volumes = index.volumes.clone();
             let (store, accelerators, journals) = index.into_parts();
@@ -150,6 +163,7 @@ impl FileProvider {
 
         Self {
             config: Mutex::new(config),
+            lifecycle: Mutex::new(()),
             requested_backend: backend,
             runtime: RwLock::new(runtime),
             cache_path,
@@ -178,7 +192,20 @@ impl FileProvider {
 
     /// Replace the configuration. The next rebuild uses it.
     pub fn set_config(&self, config: IndexConfig) {
+        let _lifecycle = self.lifecycle.lock().unwrap_or_else(|e| e.into_inner());
         if let Ok(mut guard) = self.config.lock() {
+            if guard.volumes != config.volumes
+                || guard.include_directories != config.include_directories
+                || guard.max_entries != config.max_entries
+            {
+                if let Ok(mut state) = self.runtime.write() {
+                    state.ready = false;
+                    state.index = IndexState::empty();
+                    state.journals = JournalRegistry::new();
+                    state.volumes.clear();
+                    state.last_report = None;
+                }
+            }
             *guard = config;
         }
     }
@@ -282,20 +309,15 @@ impl FileProvider {
 
     /// Build the index from scratch with the configured backend.
     pub fn rebuild(&self) -> Result<IndexReport, LceError> {
+        let _lifecycle = self.lifecycle.lock().unwrap_or_else(|e| e.into_inner());
         let config = self
             .config
             .lock()
             .map(|guard| guard.clone())
             .unwrap_or_default();
-        let config = IndexConfig {
-            volumes: if config.volumes.is_empty() {
-                list_volumes()
-            } else {
-                config.volumes.clone()
-            },
-            ..config
-        };
-
+        if config.volumes.is_empty() {
+            return Ok(scan::build_store(&config).1);
+        }
         let (store, journals, report) = self.build_store(&config)?;
         self.install(store, journals, &report);
         self.persist()?;
@@ -442,6 +464,7 @@ impl FileProvider {
     /// A scan-built index has no journal, so this reports "nothing to do"
     /// rather than pretending it refreshed something.
     pub fn update(&self) -> Result<Option<mft::UpdateReport>, LceError> {
+        let _lifecycle = self.lifecycle.lock().unwrap_or_else(|e| e.into_inner());
         let config = self.config();
         if config.volumes.is_empty() {
             return Ok(None);
@@ -801,6 +824,12 @@ pub fn collect_candidates_with_plan(
     let planned = planner::plan(store, accelerators, query);
     let prepared = PreparedQuery::new(query);
     let mut out = Vec::new();
+    // One text token must occur in the basename. Multi-token queries can
+    // also use path components, so they must bypass this prefilter.
+    let required = match prepared.tokens.as_slice() {
+        [token] if token.is_ascii() => FileStore::pair_mask(token),
+        _ => 0,
+    };
     let mut after_filters = 0usize;
     let mut verified = 0usize;
     let mut truncated = false;
@@ -810,6 +839,9 @@ pub fn collect_candidates_with_plan(
                     after_filters: &mut usize,
                     verified: &mut usize,
                     truncated: &mut bool| {
+        if required != 0 && !store.may_contain(id, required) {
+            return;
+        }
         let Some(record) = store.records().get(id as usize).copied() else {
             return;
         };
@@ -924,6 +956,9 @@ impl<'a> PreparedQuery<'a> {
                 .tokens
                 .iter()
                 .all(|token| contains_ignore_case(name, token));
+            if !all_in_name && self.tokens.len() == 1 {
+                return false;
+            }
             if !all_in_name {
                 // A path hit is worth rebuilding the string, but only when the
                 // name matched at least one token: otherwise a one million
@@ -969,12 +1004,12 @@ fn cheap_filters_ok(
     for filter in &query.filters {
         let ok = match filter {
             Filter::Extension(wanted) => {
-                let wanted = wanted.trim_start_matches('.').to_ascii_lowercase();
+                let wanted = wanted.trim_start_matches('.');
                 wanted.is_empty()
                     || (!record.is_directory()
                         && store
                             .extension(index)
-                            .is_some_and(|ext| ext.eq_ignore_ascii_case(&wanted)))
+                            .is_some_and(|ext| ext.eq_ignore_ascii_case(wanted)))
             }
             Filter::Drive(letter) => {
                 record.drive != 0 && char::from(record.drive) == letter.to_ascii_uppercase()
@@ -1228,21 +1263,21 @@ mod tests {
         tree.write("persisted.txt", b"x").unwrap();
         let label = format!("test-cache-{}", std::process::id());
 
-        {
-            let config = IndexConfig {
-                volumes: vec![VolumeSpec::synthetic(
-                    tree.root().to_string_lossy().to_string(),
-                    'C',
-                    true,
-                )],
-                ..IndexConfig::default()
-            };
-            FileProvider::new(config, IndexBackend::Scan, label.clone())
-                .rebuild()
-                .unwrap();
-        }
+        let config = IndexConfig {
+            volumes: vec![VolumeSpec::synthetic(
+                tree.root().to_string_lossy().to_string(),
+                'C',
+                true,
+            )],
+            ..IndexConfig::default()
+        };
+        FileProvider::new(config.clone(), IndexBackend::Scan, label.clone())
+            .rebuild()
+            .unwrap();
 
-        let reopened = FileProvider::new(IndexConfig::default(), IndexBackend::Scan, label.clone());
+        let foreign = FileProvider::new(config.clone(), IndexBackend::MftUsn, label.clone());
+        assert!(!foreign.is_ready(), "never cross backend boundaries");
+        let reopened = FileProvider::new(config, IndexBackend::Scan, label.clone());
         assert!(reopened.is_ready(), "the cache should have been loaded");
         assert_eq!(
             reopened

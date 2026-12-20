@@ -1,4 +1,4 @@
-//! The Tauri shell for Local Context Engine.
+//! The Tauri shell for AnamaAura.
 //!
 //! The shell owns exactly one [`SearchService`] and exposes it through a small
 //! set of commands. There is no search logic here: every command forwards to
@@ -13,17 +13,19 @@ use serde::Serialize;
 use tauri::{Manager, State};
 use windows_files::IndexReport;
 
-mod shortcuts;
+use crate::shortcuts;
 
 /// Shared application state.
 pub struct AppState {
     service: Arc<SearchService>,
+    context: Arc<std::sync::Mutex<search_daemon::context::Context>>,
 }
 
 impl AppState {
     fn new() -> Self {
         Self {
             service: Arc::new(SearchService::bootstrap()),
+            context: Default::default(),
         }
     }
 }
@@ -85,6 +87,26 @@ async fn search(
         })
 }
 
+/// Only read-only context operations are exposed to the local WebView.
+#[tauri::command]
+async fn machine_context(
+    state: State<'_, AppState>,
+    method: String,
+    args: serde_json::Value,
+) -> Result<serde_json::Value, String> {
+    let service = Arc::clone(&state.service);
+    let context = Arc::clone(&state.context);
+    tauri::async_runtime::spawn_blocking(move || {
+        let mut ctx = context
+            .lock()
+            .map_err(|_| "context-unavailable".to_string())?;
+        ctx.query(&service, &method, &args, &|| false)
+            .map_err(str::to_owned)
+    })
+    .await
+    .map_err(|_| "context-unavailable".to_string())?
+}
+
 /// The current settings.
 #[tauri::command]
 fn settings(state: State<'_, AppState>) -> Settings {
@@ -94,6 +116,9 @@ fn settings(state: State<'_, AppState>) -> Settings {
 /// Persist new settings and return the clamped result.
 #[tauri::command]
 fn update_settings(state: State<'_, AppState>, settings: Settings) -> CommandResult<Settings> {
+    if let Ok(mut context) = state.context.lock() {
+        *context = Default::default();
+    }
     state.service.update_settings(settings).map_err(Into::into)
 }
 
@@ -209,6 +234,7 @@ pub fn run() {
         .manage(AppState::new())
         .invoke_handler(tauri::generate_handler![
             search,
+            machine_context,
             settings,
             update_settings,
             index_status,

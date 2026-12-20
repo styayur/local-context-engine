@@ -1,6 +1,6 @@
 [package]
 name = "index-protocol"
-description = "Typed, versioned IPC protocol between the Local Context Engine front ends and the privileged index service"
+description = "Typed, versioned IPC protocol between the AnamaAura front ends and the privileged index service"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

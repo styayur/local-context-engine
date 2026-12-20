@@ -15,7 +15,7 @@ value  := quoted | bare
 ```
 
 Parsing **never fails**. A token whose key is not recognised stays in the
-free-text part of the query, so `localsearch "C:\Users\me"` is a search rather
+free-text part of the query, so `anamaaura "C:\Users\me"` is a search rather
 than a syntax error.
 
 ## Keys
@@ -81,7 +81,7 @@ rule set, not a model, and both languages compile to **the same** `SearchQuery`:
 | `yesterday modified rust files`| `昨天修改的 rust 文件`    | `type:file ext:rs modified:<24h`                 |
 | `past 30 days rust files`      | `过去30天修改的 rust 文件`| `type:file ext:rs modified:<30d`                 |
 
-`localsearch --explain` and the MCP `compile_query` tool both show the compiled
+`anamaaura --explain` and the MCP `compile_query` tool both show the compiled
 DSL, the stage that produced it and the rules that fired.
 
 ## Precedence

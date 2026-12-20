@@ -71,6 +71,7 @@ export interface Settings {
   usageRanking: boolean;
   indexBackend: IndexBackend;
   indexedDrives: string[];
+  contentRoots: string[];
   maxIndexEntries: number;
   includeDirectories: boolean;
   hotkey: string;

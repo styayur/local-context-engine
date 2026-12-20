@@ -1,6 +1,6 @@
 //! # `windows-files`
 //!
-//! The filesystem half of Local Context Engine.
+//! The filesystem half of AnamaAura.
 //!
 //! Two interchangeable index backends sit behind one [`provider::FileProvider`]:
 //!

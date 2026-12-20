@@ -1,0 +1,10 @@
+{
+  "sha": "7652d97808c0b133aa488df3186ce17ddc3f0382",
+  "binary_sha256": "9480151b41d7c392773719255932e72152679b284f1ae35845cf1db5fe982540",
+  "parse_oversize_corrupt_config_recovery": true,
+  "requests": 66,
+  "cancelled": 1,
+  "queue_full": 58,
+  "completed": 7,
+  "restart_and_revoke": true
+}

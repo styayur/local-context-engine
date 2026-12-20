@@ -1,0 +1,51 @@
+documents:   9
+
+query        category         variant            retrieved
+----------------------------------------------------------------------------------------
+q1           cjk-short        A: bm25 + plain    repo-a/notes.md
+q1           cjk-short        B: bm25 + budget   repo-a/notes.md
+q1           cjk-short        C: hybrid + plain  repo-a/notes.md
+q1           cjk-short        D: hybrid + budget repo-a/notes.md
+
+q2           cross-lingual    A: bm25 + plain    repo-a/notes.md
+q2           cross-lingual    B: bm25 + budget   repo-a/notes.md
+q2           cross-lingual    C: hybrid + plain  repo-a/notes.md, repo-a/deleted.md, repo-a/pasta.txt, repo-b/deploy.md, repo-a/config.json
+q2           cross-lingual    D: hybrid + budget repo-a/notes.md, repo-a/pasta.txt, repo-b/deploy.md
+
+q3           symbols          A: bm25 + plain    repo-a/code.cpp
+q3           symbols          B: bm25 + budget   repo-a/code.cpp
+q3           symbols          C: hybrid + plain  repo-a/code.cpp
+q3           symbols          D: hybrid + budget repo-a/code.cpp
+
+q4           lexical-variation A: bm25 + plain    repo-a/auth.md
+q4           lexical-variation B: bm25 + budget   repo-a/auth.md
+q4           lexical-variation C: hybrid + plain  repo-a/auth.md
+q4           lexical-variation D: hybrid + budget repo-a/auth.md
+
+q5           cross-repo-dup   A: bm25 + plain    repo-a/dup.txt, repo-b/dup.txt
+q5           cross-repo-dup   B: bm25 + budget   repo-a/dup.txt
+q5           cross-repo-dup   C: hybrid + plain  repo-a/dup.txt, repo-b/dup.txt, repo-a/deleted.md, repo-a/notes.md, repo-b/deploy.md
+q5           cross-repo-dup   D: hybrid + budget repo-a/dup.txt, repo-a/notes.md, repo-b/deploy.md
+
+q6           stale-deleted    A: bm25 + plain    repo-a/deleted.md
+q6           stale-deleted    B: bm25 + budget   ∅
+q6           stale-deleted    C: hybrid + plain  repo-a/deleted.md, repo-a/config.json, repo-a/notes.md, repo-a/auth.md, repo-a/pasta.txt
+q6           stale-deleted    D: hybrid + budget repo-a/config.json, repo-a/notes.md, repo-a/auth.md
+
+q7           unknown-symbol   A: bm25 + plain    repo-a/config.json
+q7           unknown-symbol   B: bm25 + budget   repo-a/config.json
+q7           unknown-symbol   C: hybrid + plain  repo-a/config.json, repo-a/notes.md, repo-a/pasta.txt, repo-a/deleted.md, repo-a/auth.md
+q7           unknown-symbol   D: hybrid + budget repo-a/config.json, repo-a/notes.md, repo-a/pasta.txt
+
+q8           synonym-miss     A: bm25 + plain    ∅
+q8           synonym-miss     B: bm25 + budget   ∅
+q8           synonym-miss     C: hybrid + plain  ∅
+q8           synonym-miss     D: hybrid + budget ∅
+
+----------------------------------------------------------------------------------------
+aggregate over queries with non-empty qrels:
+variant             success@1   recall@5        mrr
+A: bm25 + plain         1.000      1.000      1.000
+B: bm25 + budget        1.000      0.917      1.000
+C: hybrid + plain       1.000      1.000      1.000
+D: hybrid + budget      1.000      0.917      1.000

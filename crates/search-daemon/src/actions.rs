@@ -12,6 +12,7 @@ use windows_sys::Win32::UI::Shell::ShellExecuteW;
 use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
 
 const SE_ERR_ACCESSDENIED: isize = 5;
+const ERROR_INVALID_NAME: i64 = 123;
 
 /// How an entity should be opened.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -47,6 +48,7 @@ pub fn reveal(path: &str) -> Result<(), LceError> {
     // `explorer.exe /select,<path>` needs the raw path and no quoting of the
     // whole argument, which is why this goes through the shell verb rather
     // than a command line string built by hand.
+    ensure_selector_path(trimmed)?;
     let arguments = format!("/select,\"{trimmed}\"");
     let result = shell_execute("open", "explorer.exe", Some(&arguments))?;
     let _ = result;
@@ -101,6 +103,11 @@ pub const fn requires_confirmation(entity_type: EntityType) -> bool {
 }
 
 fn shell_execute(verb: &str, target: &str, parameters: Option<&str>) -> Result<isize, LceError> {
+    ensure_no_control(target)?;
+    if let Some(parameters) = parameters {
+        ensure_no_control(parameters)?;
+    }
+
     let verb = to_wide(verb);
     let target = to_wide(target);
     let parameters = parameters.map(to_wide);
@@ -138,6 +145,35 @@ fn shell_execute(verb: &str, target: &str, parameters: Option<&str>) -> Result<i
 
 fn to_wide(value: &str) -> Vec<u16> {
     value.encode_utf16().chain(std::iter::once(0)).collect()
+}
+
+/// Refuse strings that are not safe to hand to the shell: an embedded NUL or
+/// control character would truncate or corrupt the UTF-16 buffer, and no real
+/// path or URI the shell accepts contains one.
+fn ensure_no_control(value: &str) -> Result<(), LceError> {
+    if value.chars().any(|c| c == '\0' || c.is_control()) {
+        return Err(invalid_name("ShellExecuteW"));
+    }
+    Ok(())
+}
+
+/// `explorer.exe /select,<path>` passes the path through the raw command line,
+/// so a double quote in the path would escape the argument. NTFS allows quotes
+/// in file names, so fail closed on them rather than hand the shell a mangled
+/// path.
+fn ensure_selector_path(value: &str) -> Result<(), LceError> {
+    ensure_no_control(value)?;
+    if value.contains('"') {
+        return Err(invalid_name("explorer.exe /select"));
+    }
+    Ok(())
+}
+
+fn invalid_name(call: &str) -> LceError {
+    LceError::Platform(PlatformError::WindowsApi {
+        call: call.into(),
+        code: ERROR_INVALID_NAME,
+    })
 }
 
 fn last_error() -> u32 {
@@ -182,6 +218,25 @@ mod tests {
     fn revealing_an_empty_path_is_rejected() {
         let error = reveal("   ").unwrap_err();
         assert_eq!(error.code(), "not-found");
+    }
+
+    #[test]
+    fn revealing_a_path_with_a_quote_is_refused() {
+        let error = reveal(r#"C:\notes"evil.txt"#).unwrap_err();
+        assert_eq!(error.code(), "windows-api-failed");
+    }
+
+    #[test]
+    fn launching_a_target_with_a_nul_is_refused() {
+        let error = launch("calc.exe\0nasty", None).unwrap_err();
+        assert_eq!(error.code(), "windows-api-failed");
+    }
+
+    #[test]
+    fn opening_a_file_with_a_control_character_path_is_refused() {
+        let entity = file("C:\u{9}notes.txt");
+        let error = open(&entity, OpenTarget::Default).unwrap_err();
+        assert_eq!(error.code(), "windows-api-failed");
     }
 
     #[test]

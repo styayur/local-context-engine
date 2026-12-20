@@ -1,0 +1,52 @@
+{
+  "queries": [
+    {
+      "id": "q1",
+      "category": "cjk-short",
+      "text": "日志聚合",
+      "relevant": ["repo-a/notes.md"]
+    },
+    {
+      "id": "q2",
+      "category": "cross-lingual",
+      "text": "日志 filebeat",
+      "relevant": ["repo-a/notes.md"]
+    },
+    {
+      "id": "q3",
+      "category": "symbols",
+      "text": "c++模板",
+      "relevant": ["repo-a/code.cpp"]
+    },
+    {
+      "id": "q4",
+      "category": "lexical-variation",
+      "text": "访问控制",
+      "relevant": ["repo-a/auth.md"]
+    },
+    {
+      "id": "q5",
+      "category": "cross-repo-dup",
+      "text": "identical token",
+      "relevant": ["repo-a/dup.txt", "repo-b/dup.txt"]
+    },
+    {
+      "id": "q6",
+      "category": "stale-deleted",
+      "text": "quokka migration",
+      "relevant": []
+    },
+    {
+      "id": "q7",
+      "category": "unknown-symbol",
+      "text": "json.path",
+      "relevant": ["repo-a/config.json"]
+    },
+    {
+      "id": "q8",
+      "category": "synonym-miss",
+      "text": "待办清单",
+      "relevant": []
+    }
+  ]
+}

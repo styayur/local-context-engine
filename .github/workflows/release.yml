@@ -80,17 +80,19 @@ jobs:
           $tag = $env:RELEASE_TAG
           $version = $tag
           New-Item -ItemType Directory release-assets | Out-Null
-          $stage = Join-Path $env:RUNNER_TEMP 'local-context-engine'
+          $stage = Join-Path $env:RUNNER_TEMP 'anamaaura'
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item target/release/anamaaura.exe $stage
+          Copy-Item target/release/anamaaura-mcp.exe $stage
           Copy-Item target/release/localsearch.exe $stage
           Copy-Item target/release/localsearch-mcp.exe $stage
           Copy-Item target/release/lce-index-service.exe $stage
-          Copy-Item README.md,README.zh-CN.md,LICENSE,SECURITY.md $stage
-          $archive = "release-assets/local-context-engine-windows-x64-$version.zip"
+          Copy-Item README.md,README.zh-CN.md,LICENSE,SECURITY.md,THIRD_PARTY_LICENSES.md $stage
+          $archive = "release-assets/anamaaura-windows-x64-$version.zip"
           Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $archive -CompressionLevel Optimal
 
           $installer = Get-ChildItem target/release/bundle/nsis/*.exe | Select-Object -First 1
-          $installerPath = "release-assets/local-context-engine-desktop-$version-setup.exe"
+          $installerPath = "release-assets/anamaaura-desktop-$version-setup.exe"
           Copy-Item $installer.FullName $installerPath
 
           $lines = @()
@@ -157,7 +159,7 @@ jobs:
           $existing = gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" --paginate --jq '.[].tag_name'
           if ($LASTEXITCODE -ne 0 -or $tag -cin $existing) { throw 'Release already exists or could not be checked' }
           $version = $tag.Substring(1)
-          $expected = @("local-context-engine-windows-x64-$tag.zip", "local-context-engine-desktop-$tag-setup.exe")
+          $expected = @("anamaaura-windows-x64-$tag.zip", "anamaaura-desktop-$tag-setup.exe")
           $actual = @(Get-ChildItem handoff/release-assets -Name)
           $checksums = @(Get-Content handoff/release-assets/SHA256SUMS.txt)
           if (@(Compare-Object ($expected + 'SHA256SUMS.txt') $actual -CaseSensitive).Count -or

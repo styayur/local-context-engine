@@ -10,7 +10,7 @@ use search_core::{
 };
 use search_daemon::{CompiledQuery, IndexStatus, SearchService};
 
-use crate::{format_age, summarise_timings, wants_colour};
+use super::{format_age, summarise_timings, wants_colour};
 
 const BOLD: &str = "\u{1b}[1m";
 const DIM: &str = "\u{1b}[2m";
@@ -245,7 +245,7 @@ impl Renderer {
             return Ok(ExitCode::SUCCESS);
         }
 
-        println!("{}", self.paint(BOLD, "Local Context Engine — index"));
+        println!("{}", self.paint(BOLD, "AnamaAura — index"));
         println!(
             "  state              {}",
             if status.ready { "ready" } else { "not built" }

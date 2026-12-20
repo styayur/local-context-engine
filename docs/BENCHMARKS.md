@@ -1,5 +1,12 @@
 # Benchmarks
 
+## AnamaAura Machine Context Benchmark
+
+[December Windows report, reproduction steps, failures and raw results](benchmarks/amcb-v1/README.md).
+This measures the individual workloads separately. There is no combined ranking.
+
+## Historical paired planner probe
+
 This report uses the existing paired million-record planner probe. It measures
 in-memory file candidate selection and accelerator construction, not end-to-end
 desktop responsiveness, filesystem enumeration or live provider latency.

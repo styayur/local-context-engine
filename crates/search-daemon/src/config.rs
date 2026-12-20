@@ -23,8 +23,10 @@ pub enum Language {
     #[default]
     System,
     /// Simplified Chinese.
+    #[serde(rename = "zh-CN", alias = "zh-cn")]
     ZhCn,
     /// English.
+    #[serde(rename = "en-US", alias = "en-us")]
     EnUs,
 }
 
@@ -90,8 +92,10 @@ pub struct Settings {
     pub usage_ranking: bool,
     /// Which index backend to prefer.
     pub index_backend: IndexBackend,
-    /// Drive letters to index. Empty means "every fixed local volume".
+    /// Drive letters to index. Empty disables metadata indexing.
     pub indexed_drives: Vec<char>,
+    /// Explicit, independent authorization for project and text discovery.
+    pub content_roots: Vec<PathBuf>,
     /// Hard ceiling on indexed entries.
     pub max_index_entries: usize,
     /// Whether directory entries are indexed.
@@ -112,6 +116,7 @@ impl Default for Settings {
             usage_ranking: true,
             index_backend: IndexBackend::Auto,
             indexed_drives: Vec::new(),
+            content_roots: Vec::new(),
             max_index_entries: 1_000_000,
             include_directories: true,
             hotkey: "Alt+Space".into(),
@@ -174,10 +179,12 @@ impl Settings {
     /// Build the filesystem index configuration these settings imply.
     #[must_use]
     pub fn index_config(&self) -> IndexConfig {
-        let mut volumes = windows_files::list_volumes();
-        if !self.indexed_drives.is_empty() {
-            volumes.retain(|volume| self.indexed_drives.contains(&volume.drive));
-        }
+        let mut volumes = if self.indexed_drives.is_empty() {
+            Vec::new()
+        } else {
+            windows_files::list_volumes()
+        };
+        volumes.retain(|volume| self.indexed_drives.contains(&volume.drive));
         IndexConfig {
             volumes,
             max_entries: self.max_index_entries,
@@ -330,9 +337,10 @@ mod tests {
     }
 
     #[test]
-    fn the_index_config_uses_every_volume_when_none_are_selected() {
+    fn empty_scope_never_implies_all_drives() {
         let settings = Settings::default();
         let config = settings.index_config();
-        assert_eq!(config.volumes.len(), windows_files::list_volumes().len());
+        assert!(config.volumes.is_empty());
+        assert!(settings.content_roots.is_empty());
     }
 }

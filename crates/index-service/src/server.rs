@@ -20,6 +20,7 @@ pub struct IndexServer {
     service: Arc<SearchService>,
     pipe_name: String,
     /// Last cursor USN observed per volume, used to synthesise change events.
+    rebuilding: Arc<AtomicBool>,
     cursors: Mutex<BTreeMap<String, i64>>,
 }
 
@@ -30,6 +31,7 @@ impl IndexServer {
         Self {
             service,
             pipe_name: pipe_name.into(),
+            rebuilding: Arc::new(AtomicBool::new(false)),
             cursors: Mutex::new(BTreeMap::new()),
         }
     }
@@ -142,33 +144,26 @@ impl IndexServer {
     }
 
     fn rebuild(&self, volume_id: &str) -> Response {
-        if volume_id.is_empty() {
-            // A full rebuild takes minutes, so it is dispatched and
-            // acknowledged rather than blocking the caller's connection.
-            let service = Arc::clone(&self.service);
-            std::thread::spawn(move || {
-                if let Err(error) = service.rebuild_index() {
-                    tracing::warn!(code = error.code(), %error, "background rebuild failed");
-                }
-            });
-            return Response::Accepted {
-                job: "rebuild-all".into(),
+        if self.rebuilding.swap(true, Ordering::AcqRel) {
+            return Response::Error {
+                code: "busy".into(),
+                message: "Index rebuild already running".into(),
             };
         }
-
         let service = Arc::clone(&self.service);
-        let requested = volume_id.to_string();
+        let busy = Arc::clone(&self.rebuilding);
         std::thread::spawn(move || {
-            // Rebuilding one volume in isolation needs the MFT path per volume;
-            // until that is exposed, a named request rebuilds the whole index
-            // and logs which volume prompted it.
-            tracing::info!(volume = requested, "rebuilding the index for one volume");
             if let Err(error) = service.rebuild_index() {
-                tracing::warn!(code = error.code(), %error, "background rebuild failed");
+                tracing::warn!(code = error.code(), "background rebuild failed");
             }
+            busy.store(false, Ordering::Release);
         });
         Response::Accepted {
-            job: format!("rebuild:{volume_id}"),
+            job: if volume_id.is_empty() {
+                "rebuild-all".into()
+            } else {
+                format!("rebuild:{volume_id}")
+            },
         }
     }
 

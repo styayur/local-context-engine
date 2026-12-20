@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AnamaAura • Local-first machine context for AI agents on Windows.">
+<title>AnamaAura · Perceive the machine.</title>
+<style>
+*{box-sizing:border-box}
+body{background:#fbfbf8;color:#182925;font:16px/1.6 system-ui,sans-serif;margin:auto;width:min(1080px,90vw)}
+a{color:#126950;text-underline-offset:.2em}nav,footer,.links{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+nav,footer{padding:24px 0}nav b{font-size:21px;margin-right:auto}nav b:before{content:'◈';color:#00775b;margin-right:9px}
+button{background:none;border:1px solid #bacbc1;border-radius:24px;padding:7px 15px;color:inherit;cursor:pointer}
+header{padding:9vh 0 11vh;position:relative;isolation:isolate}
+h1{font:500 clamp(48px,8vw,98px)/1.05 Georgia,serif;letter-spacing:-.05em;margin:24px 0}
+header p{max-width:32em;font-size:20px}small{color:#376954;font:13px/2 monospace;letter-spacing:.06em}
+section{padding:38px 0;display:grid;grid-template-columns:1fr 2fr;gap:22px}
+section,footer{border-top:1px solid #ccd5cf}h2,p{margin:0 0 14px}h2{font-size:22px;letter-spacing:-.02em}
+pre{background:#ecf2ec;padding:20px;color:#164839;border-radius:8px;overflow:auto;font:14px/1.65 Consolas,monospace}
+main div{min-width:0}.cta{color:white;background:#175842;text-decoration:none;padding:11px 18px;border-radius:6px}
+.links{margin-top:26px}svg{position:absolute;z-index:-1;width:42%;right:1%;top:9%}
+html[lang=en] [lang=zh],html[lang=zh] [lang=en]{display:none}
+@media(max-width:760px){section{display:block}svg{opacity:.17;width:60%}nav{gap:10px;font-size:14px}nav b{font-size:17px}button{padding:6px 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px}header{padding:7vh 0}}
+</style>
+<nav><b>AnamaAura</b><a href="https://github.com/styayur/AnamaAura">GitHub</a><a href="#mcp">MCP</a><button type="button" onclick="document.documentElement.lang=document.documentElement.lang==='en'?'zh':'en'">中 / EN</button></nav>
+<header>
+<svg viewBox="0 0 420 410" fill="none" stroke="#428568" aria-hidden="true"><g transform="translate(210 205) rotate(-36)">
+<ellipse rx="42" ry="158" transform="rotate(0)"/><ellipse rx="50" ry="154" transform="rotate(4)"/><ellipse rx="58" ry="150" transform="rotate(8)"/><ellipse rx="66" ry="146" transform="rotate(12)"/><ellipse rx="74" ry="142" transform="rotate(16)"/><ellipse rx="82" ry="138" transform="rotate(20)"/><ellipse rx="90" ry="134" transform="rotate(24)"/><ellipse rx="98" ry="130" transform="rotate(28)"/><ellipse rx="106" ry="126" transform="rotate(32)"/><ellipse rx="114" ry="122" transform="rotate(36)"/><ellipse rx="122" ry="118" transform="rotate(40)"/><ellipse rx="130" ry="114" transform="rotate(44)"/><ellipse rx="138" ry="110" transform="rotate(48)"/><ellipse rx="146" ry="106" transform="rotate(52)"/><ellipse rx="154" ry="102" transform="rotate(56)"/><ellipse rx="162" ry="98" transform="rotate(60)"/><ellipse rx="170" ry="94" transform="rotate(64)"/><ellipse rx="178" ry="90" transform="rotate(68)"/><ellipse rx="186" ry="86" transform="rotate(72)"/>
+<circle r="9" fill="#175842"/></g></svg>
+<small>WINDOWS · RUST · MCP / STDIO</small>
+<h1>Perceive<br>the machine.</h1>
+<p lang="en">A local-first machine context engine for AI agents.</p><p lang="zh">面向 AI 智能体的本地优先机器上下文引擎。</p>
+<span lang="en">Anamorphosis · v0.3.0 in development</span><span lang="zh">Anamorphosis · v0.3.0 开发中</span>
+<div class="links"><a class="cta" href="https://github.com/styayur/AnamaAura/releases/latest"><span lang="en">Published downloads</span><span lang="zh">已发布版本下载</span> ↗</a>
+<a href="#build"><span lang="en">Build from source</span><span lang="zh">从源码构建</span></a></div>
+</header>
+<main>
+<section id="build"><h2>01　<span lang="en">Install</span><span lang="zh">安装</span></h2><div>
+<p lang="en">The published v0.2.0 packages use the Local Context Engine name. Verify SHA256SUMS.txt before installing. Build current source for the new commands with stable Rust and Visual Studio C++ Build Tools.</p>
+<p lang="zh">已发布的 v0.2.0 沿用旧名称，请先核对 SHA256SUMS.txt。新命令需要用稳定版 Rust 和 Visual Studio C++ 生成工具构建。</p>
+<pre>git clone https://github.com/styayur/AnamaAura
+cd AnamaAura
+cargo build --release --locked
+.\target\release\anamaaura.exe --index-status</pre></div></section>
+<section id="mcp"><h2>02　MCP</h2><div>
+<p lang="en">Set the absolute executable path in your client. Ask which process owns a TCP port, inspect a workspace or find a matching line in an authorized folder.</p>
+<p lang="zh">请填入服务器程序的绝对路径。可查监听端口的所属进程、工程关联或授权目录的文本匹配行。</p>
+<pre>{"mcpServers":{"anamaaura":{
+  "command":"C:\\tools\\anamaaura-mcp.exe"
+}}}</pre>
+<a href="https://github.com/styayur/AnamaAura/blob/main/docs/MCP.md">MCP ↗</a></div></section>
+<section><h2>03　<span lang="en">Architecture</span><span lang="zh">架构</span></h2><div>
+<p lang="en">Native Windows providers feed a typed entity graph. The query planner verifies metadata candidates. Text retrieval uses an in-memory index, with no remote model. Inferred toolchains are labeled.</p>
+<p lang="zh">原生 Windows 提供器连接类型化实体图。查询规划器核验元数据候选，文本检索使用内存索引，工具链推断有标记。无需远程模型。</p>
+<a href="https://github.com/styayur/AnamaAura/blob/main/docs/ARCHITECTURE.md"><span lang="en">Architecture</span><span lang="zh">架构说明</span> ↗</a></div></section>
+<section><h2>04　AMCB</h2><div>
+<p lang="en">Run the 100 synthetic retrieval tasks. Keep planner latency, end-to-end tool time and agent quality separate. Semantic retrieval remains experimental research.</p>
+<p lang="zh">可复现 100 个合成检索任务。规划器延迟、端到端工具耗时和智能体任务质量分别报告。语义检索仍在实验研究中。</p>
+<a href="https://github.com/styayur/AnamaAura/blob/main/docs/BENCHMARKS.md"><span lang="en">Benchmarks</span><span lang="zh">基准测试</span> ↗</a></div></section>
+<section><h2>05　<span lang="en">Privacy</span><span lang="zh">隐私</span></h2><div>
+<p lang="en">In v0.3 source, empty scope disables file indexing. Only authorize folders safe for your client to read. Clients can transmit snippets. Elevated MFT indexing can expose restricted filenames.</p>
+<p lang="zh">v0.3 源码中空范围关闭文件索引。仅授权允许客户端读取的目录。客户端可能转发片段，提权 MFT 索引可能暴露受限文件名。</p>
+<a href="https://github.com/styayur/AnamaAura/blob/main/docs/SECURITY.md"><span lang="en">Security</span><span lang="zh">安全说明</span> ↗</a></div></section>
+</main><footer>AnamaAura · MPL-2.0</footer>
+</html>
