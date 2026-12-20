@@ -321,7 +321,20 @@ unsafe extern "system" fn service_main(_argument_count: u32, _arguments: *mut *m
     report_status(handle, SERVICE_START_PENDING, 1);
     report_status(handle, SERVICE_RUNNING, 0);
 
-    let exit = crate::run_server(index_protocol::DEFAULT_PIPE_NAME);
+    // The pipe server can be blocked in connect/read while SCM asks us to stop.
+    // Cancel only the dedicated worker's synchronous I/O and join before reporting stopped.
+    use std::os::windows::io::AsRawHandle;
+    let worker = std::thread::spawn(|| crate::run_server(index_protocol::DEFAULT_PIPE_NAME));
+    while !worker.is_finished() {
+        if crate::STOP.load(std::sync::atomic::Ordering::SeqCst) {
+            // SAFETY: the JoinHandle keeps the Windows thread handle alive.
+            unsafe {
+                windows_sys::Win32::System::IO::CancelSynchronousIo(worker.as_raw_handle());
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(100));
+    }
+    let exit = worker.join().unwrap_or(1);
 
     report_status(handle, SERVICE_STOP_PENDING, 1);
     if exit != 0 {

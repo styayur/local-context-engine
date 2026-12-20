@@ -94,8 +94,14 @@ pub fn main() -> std::process::ExitCode {
             _ => {}
         }
         if bytes.len() as u64 > FRAME {
-            if !bytes.ends_with(b"\n") && input.skip_until(b'\n').is_err() {
-                break;
+            while !bytes.ends_with(b"\n") {
+                bytes.clear();
+                if matches!(
+                    input.by_ref().take(FRAME).read_until(b'\n', &mut bytes),
+                    Ok(0) | Err(_)
+                ) {
+                    break;
+                }
             }
             write_message(&mut stdout, &reject(Value::Null, -32600, "Frame too large"));
             continue;

@@ -184,9 +184,7 @@ impl Settings {
         } else {
             windows_files::list_volumes()
         };
-        {
-            volumes.retain(|volume| self.indexed_drives.contains(&volume.drive));
-        }
+        volumes.retain(|volume| self.indexed_drives.contains(&volume.drive));
         IndexConfig {
             volumes,
             max_entries: self.max_index_entries,

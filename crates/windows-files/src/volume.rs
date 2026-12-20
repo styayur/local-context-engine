@@ -133,7 +133,6 @@ impl VolumeIdentity {
 }
 
 const DRIVE_FIXED: u32 = 3;
-const DRIVE_REMOTE: u32 = 4;
 
 /// One mounted volume the indexer can consider.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -221,7 +220,7 @@ impl VolumeSpec {
     }
 }
 
-/// Enumerate local fixed and remote volumes.
+/// Enumerate fixed local volumes without probing mapped shares.
 ///
 /// Removable and optical drives are skipped: they are usually absent, and
 /// indexing them would produce a stale index that never invalidates cleanly.
@@ -245,7 +244,7 @@ pub fn list_volumes() -> Vec<VolumeSpec> {
         // SAFETY: `root` is a NUL terminated UTF-16 buffer for the call.
         let wide_root = to_wide(&root);
         let drive_type = unsafe { GetDriveTypeW(wide_root.as_ptr()) };
-        if drive_type != DRIVE_FIXED && drive_type != DRIVE_REMOTE {
+        if drive_type != DRIVE_FIXED {
             continue;
         }
         if let Some(volume) = probe(&root, letter) {

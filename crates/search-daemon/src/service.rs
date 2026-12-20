@@ -145,10 +145,10 @@ impl SearchService {
                     detail: "settings lock was poisoned".into(),
                 });
             };
+            settings.save()?;
+            self.files.set_config(settings.index_config());
             *guard = settings.clone();
         }
-        self.files.set_config(settings.index_config());
-        settings.save()?;
         Ok(settings)
     }
 

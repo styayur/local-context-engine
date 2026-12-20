@@ -234,7 +234,11 @@ fn projects(snap: &Snapshot, graph: &mut Graph) -> BTreeMap<PathBuf, String> {
 }
 fn live(graph: &mut Graph, roots: &BTreeMap<PathBuf, String>, warnings: &mut Vec<&'static str>) {
     let mut pids = BTreeMap::new();
-    let processes = windows_processes::list_processes().unwrap_or_else(|_| {
+    let processes = windows_processes::list_processes_with(windows_processes::ProcessOptions {
+        memory: false,
+        ..Default::default()
+    })
+    .unwrap_or_else(|_| {
         warnings.push("processes_unavailable");
         vec![]
     });
@@ -309,6 +313,7 @@ pub struct Context {
     catalog: Catalog,
     history: VecDeque<(u64, Graph)>,
     native: Graph,
+    native_at: u64,
 }
 type Reply = Result<Value, &'static str>;
 fn page(items: impl IntoIterator<Item = Value>, args: &Value, at: u64) -> Reply {
@@ -350,9 +355,12 @@ impl Context {
             .unwrap_or_default()
             .as_millis() as u64;
         let at = self.history.back().map_or(now, |(n, _)| now.max(n + 1));
-        let snap = self
-            .catalog
-            .refresh(&service.settings().content_roots, &stop);
+        let scope = service.settings().content_roots;
+        let snap = if method == "search_content" {
+            self.catalog.refresh(&scope, &stop)
+        } else {
+            Catalog::metadata(&scope, &stop)
+        };
         if stop() {
             return Err("timeout");
         }
@@ -402,11 +410,16 @@ impl Context {
                         .get(id)
                         .or_else(|| self.native.get(id))
                         .ok_or("unknown-entity")?;
+                    let observed = if id.starts_with("native:") {
+                        self.native_at
+                    } else {
+                        at
+                    };
                     if method == "get_project_context" && node.kind != "workspace" {
                         return Err("not-workspace");
                     }
                     if method == "get_entity" {
-                        json!({"entity":node.view(at),"observed_ms":at,"untrusted":true})
+                        json!({"entity":node.view(observed),"observed_ms":at,"untrusted":true})
                     } else {
                         let outgoing = node.relations.iter().filter_map(|edge| {
                             graph.get(&edge.target).map(|target| (edge, target))
@@ -432,7 +445,7 @@ impl Context {
                             args,
                             at,
                         )?;
-                        r["entity"] = node.view(at);
+                        r["entity"] = node.view(observed);
                         r
                     }
                 }
@@ -458,6 +471,7 @@ impl Context {
                             warnings.push("provider_warning")
                         }
                         self.native.clear();
+                        self.native_at = at;
                         for r in outcome.results {
                             if r.entity_type == EntityType::Process {
                                 continue;

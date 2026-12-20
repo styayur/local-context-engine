@@ -284,6 +284,12 @@ fn eligible(path: &Path) -> bool {
 }
 impl Catalog {
     pub fn refresh(&mut self, roots: &[PathBuf], stop: &dyn Fn() -> bool) -> Snapshot {
+        self.scan(roots, stop, true)
+    }
+    pub fn metadata(roots: &[PathBuf], stop: &dyn Fn() -> bool) -> Snapshot {
+        Self::default().scan(roots, stop, false)
+    }
+    fn scan(&mut self, roots: &[PathBuf], stop: &dyn Fn() -> bool, read_text: bool) -> Snapshot {
         let mut snap = Snapshot::default();
         let mut keep = HashSet::new();
         for root in roots.iter().take(16) {
@@ -304,7 +310,14 @@ impl Catalog {
                 continue;
             }
             snap.roots.push(root.clone());
-            self.walk(&root, &mut Vec::new(), &mut snap, &mut keep, stop);
+            self.walk(
+                &root,
+                &mut Vec::new(),
+                &mut snap,
+                &mut keep,
+                stop,
+                read_text,
+            );
         }
         snap.report.truncated |= roots.len() > 16;
         snap.report.removed = self.docs.len().saturating_sub(keep.len());
@@ -318,6 +331,7 @@ impl Catalog {
         snap: &mut Snapshot,
         keep: &mut HashSet<PathBuf>,
         stop: &dyn Fn() -> bool,
+        read_text: bool,
     ) {
         if stack.len() >= 24 || stop() {
             snap.report.truncated = true;
@@ -340,12 +354,12 @@ impl Catalog {
             }
             snap.report.visited += 1;
             match item {
-                Ok(e) => paths.push(e.path()),
+                Ok(e) => paths.push((e.path(), e)),
                 Err(_) => snap.report.unreadable += 1,
             }
         }
-        paths.sort();
-        for path in paths {
+        paths.sort_by(|a, b| a.0.cmp(&b.0));
+        for (path, entry) in paths {
             if stop() {
                 snap.report.truncated = true;
                 break;
@@ -358,7 +372,7 @@ impl Catalog {
                 snap.report.excluded += 1;
                 continue;
             }
-            let Ok(m) = path.symlink_metadata() else {
+            let Ok(m) = entry.metadata() else {
                 snap.report.unreadable += 1;
                 continue;
             };
@@ -389,7 +403,10 @@ impl Catalog {
                 continue;
             }
             if m.is_dir() {
-                self.walk(&path, stack, snap, keep, stop);
+                self.walk(&path, stack, snap, keep, stop, read_text);
+                continue;
+            }
+            if !read_text {
                 continue;
             }
             if !m.is_file() || !eligible(&path) || m.len() > FILE_LIMIT {
