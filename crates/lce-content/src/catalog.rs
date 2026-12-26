@@ -492,6 +492,29 @@ impl Catalog {
         extension: Option<&str>,
         stop: &dyn Fn() -> bool,
     ) -> Vec<Match<'_>> {
+        self.find(query, extension, stop, false)
+    }
+
+    /// Case-sensitive substring within one line of an authorized document.
+    pub fn search_literal(
+        &self,
+        query: &str,
+        extension: Option<&str>,
+        stop: &dyn Fn() -> bool,
+    ) -> Vec<Match<'_>> {
+        if query.trim().is_empty() || query.contains(['\r', '\n']) {
+            return Vec::new();
+        }
+        self.find(query, extension, stop, true)
+    }
+
+    fn find(
+        &self,
+        query: &str,
+        extension: Option<&str>,
+        stop: &dyn Fn() -> bool,
+        literal: bool,
+    ) -> Vec<Match<'_>> {
         let terms: BTreeSet<_> = tokenize(query).into_iter().collect();
         let mut out = Vec::new();
         let mut seen = HashSet::new();
@@ -506,17 +529,30 @@ impl Catalog {
             }) {
                 continue;
             }
-            let score = terms
-                .iter()
-                .filter(|term| doc.terms.contains(*term))
-                .count();
+            let score = if literal {
+                usize::from(doc.body.contains(query))
+            } else {
+                terms
+                    .iter()
+                    .filter(|term| doc.terms.contains(*term))
+                    .count()
+            };
             if score == 0 || !seen.insert(&doc.body) {
                 continue;
             }
             for (n, line) in doc.body.lines().enumerate() {
-                if let Some(word) = tokenize(line).into_iter().find(|t| terms.contains(t)) {
-                    let lower = line.to_lowercase();
-                    let pos = lower.find(&word).map_or(0, |i| lower[..i].chars().count());
+                let position = if literal {
+                    line.find(query).map(|i| line[..i].chars().count())
+                } else {
+                    tokenize(line)
+                        .into_iter()
+                        .find(|t| terms.contains(t))
+                        .map(|word| {
+                            let lower = line.to_lowercase();
+                            lower.find(&word).map_or(0, |i| lower[..i].chars().count())
+                        })
+                };
+                if let Some(pos) = position {
                     out.push(Match {
                         path,
                         line: n + 1,
@@ -541,6 +577,29 @@ impl Catalog {
 mod tests {
     use super::*;
     use std::fs;
+    #[test]
+    fn literal_queries_require_the_entire_string_on_one_line() {
+        let mut catalog = Catalog::default();
+        let body = format!("file provider\n{}FileProvider::new()", "索".repeat(100));
+        let tokens = tokenize(&body);
+        let text = Text {
+            body,
+            count: tokens.len(),
+            terms: tokens.into_iter().collect(),
+        };
+        catalog.docs.insert(PathBuf::from("example.rs"), text);
+        let stop = || false;
+        assert_eq!(catalog.search("FileProvider", None, &stop)[0].line, 1);
+        let hits = catalog.search_literal("FileProvider::new", Some("rs"), &stop);
+        assert_eq!(hits[0].line, 2);
+        assert!(hits[0].snippet.contains("FileProvider::new"));
+        for q in ["fileProvider", "ProviderX", "provider\n索", ""] {
+            assert!(catalog.search_literal(q, None, &stop).is_empty());
+        }
+        assert!(catalog.search_literal("::", Some("py"), &stop).is_empty());
+        assert!(catalog.search_literal("::", None, &|| true).is_empty());
+        assert_eq!(catalog.search_literal("::", None, &stop).len(), 1);
+    }
     #[test]
     fn scoped_updates_are_verified_and_revocable() {
         let base = std::env::temp_dir().join(format!("aura-catalog-{}", std::process::id()));
@@ -575,6 +634,7 @@ mod tests {
         assert_eq!(idx.search("index", Some("rs"), &stop)[0].line, 2);
         assert!(idx.search("index", Some("py"), &stop).is_empty());
         assert!(idx.search("outside", None, &stop).is_empty());
+        assert!(idx.search_literal("outside", None, &stop).is_empty());
         assert_eq!(idx.refresh(&roots, &stop).report.updated, 0);
         fs::write(&text, "one\nfn describeOther() {}").unwrap();
         assert_eq!(idx.refresh(&roots, &stop).report.updated, 1);

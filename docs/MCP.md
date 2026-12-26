@@ -24,7 +24,7 @@ The existing stdio transport keeps compatibility with handshake clients. The tea
 | Name | Arguments and evidence |
 |---|---|
 | search | Optional query and kind. Workspace and Git results order by latest observed writes. Process query build lists likely compilers. TCP ports include observed owner PID. |
-| search_content | Required query, optional extension. Lexical term overlap, UTF-8 or BOM UTF-16, one matching line per document, exact-body deduplication. Reads only configured contentRoots. |
+| search_content | Required query, optional extension and mode. The default mode `terms` matches any overlapping term. Use `literal` for a case-sensitive substring on one line, including punctuation. For example, `{"query":"FileProvider::new","mode":"literal","extension":"rs"}`. This also matches references and comments. Both modes support UTF-8 or BOM UTF-16, one matching line per document, exact-body deduplication. Reads only configured contentRoots. |
 | get_entity | Required id from search. Native provider references expire on the next native lookup. |
 | get_related_entities | Required id, optional neighbor kind. Returns incoming and outgoing edges with evidence and inference flags. |
 | get_project_context | Required workspace id. Optional kind such as log, config or artifact. Combine with search_content to check an error against sources. |

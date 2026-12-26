@@ -371,9 +371,14 @@ impl Context {
             if query.trim().is_empty() {
                 return Err("invalid-query");
             }
-            let hits = self
-                .catalog
-                .search(query, args["extension"].as_str(), &stop);
+            let extension = args["extension"].as_str();
+            let hits = match args["mode"].as_str().unwrap_or("terms") {
+                "terms" => self.catalog.search(query, extension, &stop),
+                "literal" if !query.contains(['\r', '\n']) => {
+                    self.catalog.search_literal(query, extension, &stop)
+                }
+                _ => return Err("invalid-query"),
+            };
             page(
                 hits.into_iter().map(|hit| {
                     let mut v = json!(hit);
