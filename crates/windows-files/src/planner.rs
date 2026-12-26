@@ -190,12 +190,12 @@ pub fn plan(
             Filter::NamePrefix(prefix) if !prefix.is_empty() => {
                 sources.push((
                     format!("prefix({prefix})"),
-                    Candidate::Prefix(accelerators.prefixes().lookup(prefix)),
+                    Candidate::Prefix(accelerators.prefixes().lookup(prefix.trim())),
                 ));
             }
             // Path filters and name filters share the full-path trigram superset.
             Filter::Path(text) | Filter::Name(text) => {
-                add_trigrams(&mut sources, accelerators, text);
+                add_trigrams(&mut sources, accelerators, text.trim());
             }
             _ => {}
         }
