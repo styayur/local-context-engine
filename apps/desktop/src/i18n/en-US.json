@@ -136,7 +136,7 @@
   "aura.save": "Apply scope",
   "aura.binary": "MCP executable in the portable package",
   "aura.changes": "Changes",
-  "aura.scope": "{n} authorized folders",
+  "aura.scope": "Authorized folders · {n}",
   "aura.resources": "{entries} metadata entries · {mb} MiB estimated",
   "aura.unknown": "Index state unavailable",
   "aura.ready": "Ready",

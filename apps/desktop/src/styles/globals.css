@@ -54,10 +54,20 @@ body {
 
 /* The window itself is the palette: no chrome, no title bar. */
 .lce-shell {
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  display: flex;
+  flex-direction: column;
   height: 100%;
   background: var(--lce-panel);
+}
+
+/* Filters and alerts are optional. Only the current view takes spare height. */
+.lce-shell > * {
+  flex-shrink: 0;
+}
+.lce-shell > :is(.lce-scroll, .h-full, .aura-context) {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .lce-drag-region {
@@ -219,8 +229,25 @@ button:focus-visible {
     transition: none !important;
   }
 }
-.aura-tabs { display:flex; gap:6px; padding:6px 16px; flex-wrap:wrap }
-.aura-tabs button[aria-pressed=true] { color:var(--lce-accent); background:var(--lce-accent-soft) }
+.aura-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 4px 12px 0;
+  border-bottom: 1px solid var(--lce-border);
+}
+.aura-tabs .lce-chip {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.aura-tabs button:hover { color: var(--lce-fg) }
+.aura-tabs button[aria-pressed=true] {
+  color: var(--lce-accent);
+  border-bottom-color: currentColor;
+}
 .aura-tabs button:last-child { margin-left:auto }
 .aura-field { display:block; width:100%; border:1px solid var(--lce-border); background:var(--lce-bg); padding:8px; margin-top:6px; border-radius:7px; font:12px Consolas,monospace }
 .aura-context { flex:1; overflow:auto; padding:12px 20px; font-size:13px; overflow-wrap:anywhere }
