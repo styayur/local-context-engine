@@ -65,3 +65,38 @@ Workspace recognition uses authorized roots and manifests. Git markers, observed
 TCP ownership are separate facts. Toolchain and language links are inferences.
 Executable containment is a weak association, and missing evidence stays unknown.
 Only drive metadata persists across sessions. Restarting expires text and graph observations.
+
+## Cognition research branch · opt-in project journal
+
+The project-journal feature in search-daemon exposes a host-only ProjectJournal.
+Default builds and MCP still have the four-observation in-memory behavior above.
+Use a separate administrator- or user-controlled private directory for tests.
+The database contains sensitive identifiers, paths and relation evidence.
+Do not pass a database path or root list from a remote client.
+
+The current MessagePack metadata snapshot is compact for bulk reload, but it
+would rewrite every retained event on a small update. SQLite gives a single
+transaction for the node changes and cursor advance, local crash rollback
+and indexed sequence reads without a second server. An embedded graph server
+would duplicate the existing typed relation model. This prototype stores
+project nodes and their outgoing evidence as JSON, with an observation time
+for the whole snapshot. It compares a bounded traversal against retained
+nodes, writes only differences and retains the latest 4,096 changes. It
+does not retain text bodies. A new scope starts a new cursor stream. A missing
+node after a complete scan becomes no_longer_observed. An incomplete scan
+cannot certify removal. A cursor outside retention requires a new snapshot.
+Explicit revoke clears all three tables. Logical removal does not guarantee
+physical disk erasure or cleanup of backups.
+
+The caller must supply current settings and invoke revoke when authorization
+is withdrawn. No watcher, automatic grant notification, runtime process
+history, rename-stable file ID, multiwriter ordering guarantee or production
+storage location is selected yet. Test with a single writer. Schema 1 initializes
+only an empty database and rejects unknown versions. Migration from a previous
+durable project graph is untested. The optional rusqlite 0.44 dependency needs
+Rust 1.89 or later. The default feature set does not link it.
+
+~~~powershell
+cargo test --locked -p search-daemon --features project-journal
+cargo clippy --locked -p search-daemon --all-targets --all-features -- -D warnings
+~~~

@@ -116,10 +116,16 @@ fn settings(state: State<'_, AppState>) -> Settings {
 /// Persist new settings and return the clamped result.
 #[tauri::command]
 fn update_settings(state: State<'_, AppState>, settings: Settings) -> CommandResult<Settings> {
-    if let Ok(mut context) = state.context.lock() {
-        *context = Default::default();
-    }
-    state.service.update_settings(settings).map_err(Into::into)
+    // Do not let an observation rebuild the old scope between invalidation
+    // and publication of the new settings.
+    let mut context = state.context.lock().map_err(|_| CommandError {
+        code: "context-unavailable".into(),
+        message: "Project observations are unavailable".into(),
+        hint: "Restart the desktop before changing the scope.".into(),
+    })?;
+    let saved = state.service.update_settings(settings)?;
+    *context = Default::default();
+    Ok(saved)
 }
 
 /// Index health, entry counts and per-provider state.

@@ -421,7 +421,12 @@ mod tests {
         ] {
             assert!(!tools::list().iter().any(|t| t["name"] == name));
         }
+        assert!(tools::valid(
+            "search_content",
+            &json!({"query":"FileProvider","mode":"literal"})
+        ));
         for args in [
+            json!({"query":"hi","mode":"regex"}),
             json!({"query":"hi","root":"C:\\"}),
             json!({"query":"hi","limit":0}),
             json!({"query":"hi","limit":101}),
