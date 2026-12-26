@@ -57,6 +57,11 @@ jobs:
       - name: Release build smoke test
         run: cargo build --release --locked
 
+      - name: Exercise cache recovery on disposable NTFS virtual disks
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        shell: pwsh
+        run: ./scripts/volume-smoke.ps1
+
       - name: Exercise service lifecycle in a disposable Windows environment
         if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
         shell: pwsh
