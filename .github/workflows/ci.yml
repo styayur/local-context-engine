@@ -166,7 +166,18 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
         run: npm run tauri:build
       - name: Verify upgrade and removal on an isolated Windows runner
+        id: installed
         if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
         working-directory: .
         shell: powershell
         run: ./scripts/trace-tree.ps1 -Role Desktop -Exercise { ./scripts/desktop-smoke.ps1 }
+      - name: Diagnose WebView2 background traffic after a failed normal launch
+        if: failure() && steps.installed.outcome == 'failure'
+        working-directory: .
+        shell: powershell
+        run: |
+          # Diagnostic only. The unmodified acceptance run above remains required.
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--disable-background-networking'
+          $env:WEBVIEW2_USER_DATA_FOLDER = Join-Path $env:RUNNER_TEMP 'separate-webview-profile'
+          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'separate-diagnostic-settings'
+          ./scripts/trace-tree.ps1 -Role Desktop -Exercise { ./scripts/desktop-smoke.ps1 }
