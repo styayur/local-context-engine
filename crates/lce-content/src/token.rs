@@ -24,11 +24,20 @@ fn is_cjk(c: char) -> bool {
 /// Split `text` into index/query tokens. Empty input yields no tokens.
 #[must_use]
 pub fn tokenize(text: &str) -> Vec<String> {
+    tokenize_with_limit(text, usize::MAX).unwrap_or_default()
+}
+
+/// Reject the whole document once it cannot fit. Keep scanning later, smaller
+/// documents so that the catalog contains exactly the same authorized paths.
+pub(crate) fn tokenize_with_limit(text: &str, limit: usize) -> Option<Vec<String>> {
     let mut out = Vec::new();
     let mut iter = text.chars().peekable();
 
     while let Some(c) = iter.next() {
         if is_cjk(c) {
+            if out.len() >= limit {
+                return None;
+            }
             let mut run = vec![c];
             while let Some(&next) = iter.peek() {
                 if is_cjk(next) {
@@ -40,6 +49,9 @@ pub fn tokenize(text: &str) -> Vec<String> {
             }
             push_cjk(&run, &mut out);
         } else if c.is_alphanumeric() {
+            if out.len() >= limit {
+                return None;
+            }
             let mut word = String::from(c);
             while let Some(&next) = iter.peek() {
                 if next.is_alphanumeric() && !is_cjk(next) {
@@ -53,7 +65,7 @@ pub fn tokenize(text: &str) -> Vec<String> {
         }
     }
 
-    out
+    (out.len() <= limit).then_some(out)
 }
 
 fn push_cjk(run: &[char], out: &mut Vec<String>) {
@@ -97,6 +109,26 @@ fn flush(part: &mut String, out: &mut Vec<String>) {
 mod tests {
     use super::*;
 
+    #[test]
+    fn whole_document_limit_matches_unbounded_tokenization() {
+        for body in [
+            "",
+            "符号表!!!",
+            "getUserName #",
+            "a\n中b字 TestID",
+            "C::foo_bar",
+            "a ".repeat(200).as_str(),
+        ] {
+            let expected = tokenize(body);
+            for limit in 0..=expected.len() + 1 {
+                let actual = tokenize_with_limit(body, limit);
+                assert_eq!(
+                    actual.as_ref(),
+                    (expected.len() <= limit).then_some(&expected)
+                );
+            }
+        }
+    }
     #[test]
     fn latin_words_are_lowercased_and_split() {
         let tokens = tokenize("getUserName and user_name");

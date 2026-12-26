@@ -457,12 +457,13 @@ impl Catalog {
                     snap.report.excluded += 1;
                     continue;
                 }
-                let tokens = tokenize(&body);
-                let count = tokens.len();
-                if snap.report.tokens + count > TOKEN_LIMIT {
+                let Some(tokens) =
+                    crate::token::tokenize_with_limit(&body, TOKEN_LIMIT - snap.report.tokens)
+                else {
                     snap.report.truncated = true;
                     continue;
-                }
+                };
+                let count = tokens.len();
                 self.docs.insert(
                     path.clone(),
                     Text {
