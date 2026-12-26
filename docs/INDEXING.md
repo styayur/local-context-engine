@@ -43,6 +43,9 @@ mutation batches update the store and accelerators together. `Changes` reports
 volume journal advances, not a complete per-file event API.
 
 The cache uses versioned MessagePack with named fields (current schema 3).
+On startup the provider checks each drive letter, volume identity, serial and
+filesystem against the mounted scope. Rebuild older caches that only recorded
+letters. This check does not monitor hot swaps during a running session.
 Incompatible state is rebuilt rather than guessed at. A stale/degraded state is
 visible health information, not a guarantee of current results.
 

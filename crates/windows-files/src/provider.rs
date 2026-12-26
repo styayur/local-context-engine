@@ -102,8 +102,21 @@ struct Runtime {
     ready: bool,
     backend: String,
     volumes: Vec<String>,
+    cache_volumes: Vec<String>,
     journals: JournalRegistry,
     last_report: Option<IndexReport>,
+}
+
+// Keep public drive labels unchanged. A cache is tied to both the mount and
+// the full identity. A reformat can preserve a GUID but change the serial.
+fn cache_volume(volume: &VolumeSpec) -> String {
+    format!(
+        "{}|{}|{:08x}|{}",
+        volume.label(),
+        volume.id(),
+        volume.identity.serial_number,
+        volume.file_system
+    )
 }
 
 /// Indexed filesystem provider.
@@ -131,6 +144,7 @@ impl FileProvider {
             ready: false,
             backend: backend.as_str().to_string(),
             volumes: Vec::new(),
+            cache_volumes: Vec::new(),
             journals: JournalRegistry::new(),
             last_report: None,
         };
@@ -139,17 +153,13 @@ impl FileProvider {
             .then(|| persist::load(&cache_path).ok().flatten())
             .flatten()
             .filter(|index| {
-                index.volumes
-                    == config
-                        .volumes
-                        .iter()
-                        .map(VolumeSpec::label)
-                        .collect::<Vec<_>>()
+                index.volumes == config.volumes.iter().map(cache_volume).collect::<Vec<_>>()
                     && (backend == IndexBackend::Auto || index.backend == backend.as_str())
             })
         {
             let backend = index.backend.clone();
-            let volumes = index.volumes.clone();
+            runtime.cache_volumes.clone_from(&index.volumes);
+            let volumes = config.volumes.iter().map(VolumeSpec::label).collect();
             let (store, accelerators, journals) = index.into_parts();
             runtime.index = IndexState {
                 store,
@@ -203,6 +213,7 @@ impl FileProvider {
                     state.index = IndexState::empty();
                     state.journals = JournalRegistry::new();
                     state.volumes.clear();
+                    state.cache_volumes.clear();
                     state.last_report = None;
                 }
             }
@@ -319,7 +330,7 @@ impl FileProvider {
             return Ok(scan::build_store(&config).1);
         }
         let (store, journals, report) = self.build_store(&config)?;
-        self.install(store, journals, &report);
+        self.install(store, journals, &report, &config.volumes);
         self.persist()?;
         Ok(report)
     }
@@ -359,13 +370,24 @@ impl FileProvider {
         Ok((store, JournalRegistry::new(), report))
     }
 
-    fn install(&self, store: FileStore, journals: JournalRegistry, report: &IndexReport) {
+    fn install(
+        &self,
+        store: FileStore,
+        journals: JournalRegistry,
+        report: &IndexReport,
+        volumes: &[VolumeSpec],
+    ) {
         let index = IndexState::from_store(store);
         if let Ok(mut guard) = self.runtime.write() {
             guard.index = index;
             guard.ready = true;
             guard.backend = report.backend.clone();
             guard.volumes = report.volumes.clone();
+            guard.cache_volumes = volumes
+                .iter()
+                .filter(|v| report.volumes.contains(&v.label()))
+                .map(cache_volume)
+                .collect();
             guard.journals = journals;
             guard.last_report = Some(report.clone());
         }
@@ -379,7 +401,7 @@ impl FileProvider {
                     guard.index.accelerators.clone(),
                     guard.journals.clone(),
                     guard.backend.clone(),
-                    guard.volumes.clone(),
+                    guard.cache_volumes.clone(),
                 )
             })
         else {
@@ -1116,6 +1138,37 @@ mod tests {
         assert_eq!(IndexBackend::parse("mft"), Some(IndexBackend::MftUsn));
         assert_eq!(IndexBackend::parse("MFT-USN"), Some(IndexBackend::MftUsn));
         assert_eq!(IndexBackend::parse("nonsense"), None);
+    }
+
+    #[test]
+    fn cache_rejects_replaced_reformatted_unbound_and_truncated_volumes() {
+        let tree = TempTree::new("cache-identity").unwrap();
+        tree.write("original.txt", b"sample").unwrap();
+        let provider = provider_for(&tree);
+        provider.rebuild().unwrap();
+        let reopen = |config| FileProvider::new(config, IndexBackend::Scan, provider.cache_label());
+        let same = reopen(provider.config());
+        assert!(same.is_ready());
+        assert_eq!(
+            same.collect(&SearchQuery::plain("original")).unwrap().len(),
+            1
+        );
+        let mut replacement = provider.config();
+        replacement.volumes[0].identity.id = crate::volume::VolumeId::new("different");
+        assert!(!reopen(replacement).is_ready());
+        let mut reformatted = provider.config();
+        reformatted.volumes[0].identity.serial_number = 42;
+        assert!(!reopen(reformatted).is_ready());
+        let path = provider.cache_path();
+        let mut legacy = persist::load(path).unwrap().unwrap();
+        legacy.volumes = vec!["C:".into()];
+        persist::save(path, &legacy).unwrap();
+        assert!(!reopen(provider.config()).is_ready());
+        std::fs::write(path, [0x81, 0xa7]).unwrap();
+        assert!(!reopen(provider.config()).is_ready());
+        provider.rebuild().unwrap();
+        assert!(reopen(provider.config()).is_ready());
+        provider.clear_cache().unwrap();
     }
 
     #[test]
