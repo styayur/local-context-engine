@@ -69,11 +69,12 @@ function Test-InstalledSearch([string] $Path) {
             if ($desktop.HasExited) { throw 'Unexpected exit' }
             if (!$desktop.MainWindowHandle) { continue }
             $root = [System.Windows.Automation.AutomationElement]::FromHandle($desktop.MainWindowHandle)
-            $condition = New-Object System.Windows.Automation.PropertyCondition(
-                [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
-                [System.Windows.Automation.ControlType]::Edit)
-            $field = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $condition)
-            if ($field -and $field.Current.BoundingRectangle.Width -gt 50) { $ready = $true; break }
+            $children = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+            foreach ($field in $children) {
+                if ($field.Current.ControlType -eq [System.Windows.Automation.ControlType]::Edit -and
+                    $field.Current.BoundingRectangle.Width -gt 50) { $ready = $true; break }
+            }
+            if ($ready) { break }
         }
         if (!$ready) { throw "Missing rendered input in $Path" }
     } finally {
@@ -91,8 +92,36 @@ $usage = Join-Path $profileDir 'usage.json'
 '{"entries":{"demo":{"entity_id":"demo","query":"test","selection_count":2,"last_selected_ms":1}},"max_entries":2048}' | Set-Content -Encoding ascii $usage
 $preferences = (Get-FileHash $settings).Hash
 $history = (Get-FileHash $usage).Hash
+$legacyFailures = [Collections.Generic.List[string]]::new()
+function Test-LegacyLaunch {
+    Test-Profile
+    $backup = [IO.File]::ReadAllBytes($settings)
+    $restore = $false
+    try {
+        # v0.2 serializes zh-cn but its JS dictionary requires zh-CN. Exercise
+        # the documented recovery with a temporary copy of the preferences.
+        try { Test-InstalledSearch $legacyApp; Test-Profile }
+        catch {
+            if ($_.Exception.Message -ne "Missing rendered input in $legacyApp") { throw }
+            Write-Warning "FAIL v0.2 with unchanged zh-cn preferences. Testing system locale recovery."
+            $legacyFailures.Add($_.Exception.Message)
+            Test-Profile
+            $reviewed = Get-Content -Raw $settings | ConvertFrom-Json
+            $reviewed.language = 'system'
+            $restore = $true
+            $reviewed | ConvertTo-Json | Set-Content -Encoding ascii $settings
+            $reviewedHash = (Get-FileHash $settings).Hash
+            Test-InstalledSearch $legacyApp
+            if ((Get-FileHash $settings).Hash -ne $reviewedHash) { throw 'Legacy settings modified' }
+        }
+        if ((Get-FileHash $usage).Hash -ne $history) { throw 'Legacy launch modified usage' }
+    } finally {
+        if ($restore) { [IO.File]::WriteAllBytes($settings, $backup) }
+    }
+    Test-Profile
+}
 Invoke-Setup $legacy "/S /D=$legacyDir"
-Test-InstalledSearch $legacyApp
+Test-LegacyLaunch
 Test-Profile
 Invoke-Setup $bundle[0].FullName "/S /D=$installDir"
 Test-InstalledSearch "$installDir\anamaaura-desktop.exe"
@@ -101,9 +130,10 @@ Invoke-Setup "$installDir\uninstall.exe" '/S'
 Start-Sleep -Seconds 4
 if (Test-Path "$installDir\anamaaura-desktop.exe") { throw 'Upgrade removal failed' }
 Test-Profile
-Test-InstalledSearch $legacyApp
+Test-LegacyLaunch
 Invoke-Setup "$legacyDir\uninstall.exe" '/S'
 Start-Sleep -Seconds 4
 if (Test-Path $legacyApp) { throw 'Legacy removal failed' }
 Test-Profile
-Write-Output 'Verified published v0.2 side-by-side upgrade, rollback and removal'
+Write-Output 'Finished published v0.2 side-by-side upgrade, rollback and removal. Check legacy rendering warnings separately.'
+if ($legacyFailures.Count) { throw ($legacyFailures -join ', ') }

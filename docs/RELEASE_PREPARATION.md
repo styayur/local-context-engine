@@ -10,6 +10,16 @@
 4. Rebuild metadata with the same backend you intend to use. The cache namespace is new. Legacy schema-3 files remain intact. MCP only loads scan metadata. Use `anamaaura --backend scan --rebuild-index` and check the corresponding `--index-status`. Old clients can interpret an empty list as full access. Restore reviewed settings before starting any old client.
 5. The optional service retains the SCM name lce-index-service and the v1 pipe. Never register a SYSTEM executable in a user-writable folder. In an administrative maintenance window stop and remove the old registration with the old binary, install the verified new binary from an administrator-controlled directory, start and check `anamaaura --service-status`. Roll back by reversing that sequence. The service account has a separate profile and scope. Never copy user content grants into it.
 
+### Restoring the published desktop
+
+Keep a byte-for-byte backup before starting v0.2. Its Rust settings serializer
+can return `zh-cn` or `en-us` while the old WebView looks up `zh-CN` and
+`en-US`. If the old window is blank, close it and set only `language` to
+`system` in a working copy of the reviewed settings. Keep an explicit drive
+list. Verify the search field and preserve the original for AnamaAura.
+Record an unchanged-profile rendering failure separately even if this manual
+recovery succeeds. Neither release replaces the historical installer.
+
 ## Publication gates
 
 Record exact commit, hardware, Windows build, compiler and raw results. Require protected main CI, native Windows install and upgrade from published v0.2, rendering and uninstall, service and ACL checks across accounts, volume recovery, 24-hour stability, security and notice review, and reproducible benchmark evidence. Keep all failed cases. A test using a legacy JSON fixture only proves settings compatibility.
