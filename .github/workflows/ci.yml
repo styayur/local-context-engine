@@ -57,6 +57,24 @@ jobs:
       - name: Release build smoke test
         run: cargo build --release --locked
 
+      - name: Trace offline CLI and MCP lifetimes with a loopback control
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        shell: pwsh
+        run: ./scripts/runtime-trace.ps1
+
+      - name: Retain main binaries for continuous qualification
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qualification-${{ github.sha }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            target/release/anamaaura.exe
+            target/release/anamaaura-mcp.exe
+            target/release/localsearch.exe
+            target/release/localsearch-mcp.exe
+            target/release/lce-index-service.exe
+
       - name: Exercise cache recovery on disposable NTFS virtual disks
         if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
         shell: pwsh
