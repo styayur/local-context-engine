@@ -5,6 +5,8 @@
 [December Windows report, reproduction steps, failures and raw results](benchmarks/amcb-v1/README.md).
 This measures the individual workloads separately. There is no combined ranking.
 
+[AMCB v2 definition retrieval](benchmarks/amcb-v2/README.md) measures two pinned public codebases separately from the synthetic workloads.
+
 ## Historical paired planner probe
 
 This report uses the existing paired million-record planner probe. It measures
