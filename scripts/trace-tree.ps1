@@ -11,7 +11,12 @@ $trace = Join-Path $env:RUNNER_TEMP "Aura-$Role.etl"
 $session = "AuraTree$Role"
 $network = 'Microsoft-Windows-Kernel-Network'
 $process = 'Microsoft-Windows-Kernel-Process'
-logman start $session -ets -p $network 0xffffffffffffffff 5 -p $process 0x10 5 -o $trace
+$providers = Join-Path $env:RUNNER_TEMP "Aura-$Role.providers"
+@(
+    "{0:B} 0xffffffffffffffff 5" -f (Get-WinEvent -ListProvider $network).Id
+    "{0:B} 0x10 5" -f (Get-WinEvent -ListProvider $process).Id
+) | Set-Content -Encoding ascii $providers
+logman start $session -ets -pf $providers -o $trace
 if ($LASTEXITCODE) { throw 'Could not start trace' }
 try {
     $udp = [Net.Sockets.UdpClient]::new(0)
