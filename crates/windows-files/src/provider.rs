@@ -848,10 +848,19 @@ pub fn collect_candidates_with_plan(
     let mut out = Vec::new();
     // One text token must occur in the basename. Multi-token queries can
     // also use path components, so they must bypass this prefilter.
-    let required = match prepared.tokens.as_slice() {
+    let mut required = match prepared.tokens.as_slice() {
         [token] if token.is_ascii() => FileStore::pair_mask(token),
         _ => 0,
     };
+    // Explicit name constraints are conjunctive and always checked against
+    // the basename, even when the planner streams a broad prefix.
+    for filter in &query.filters {
+        if let Filter::NamePrefix(text) | Filter::Name(text) = filter {
+            if text.is_ascii() {
+                required |= FileStore::pair_mask(text.trim());
+            }
+        }
+    }
     let mut after_filters = 0usize;
     let mut verified = 0usize;
     let mut truncated = false;
@@ -1129,6 +1138,38 @@ mod tests {
                 .unwrap_or_else(|| std::process::id().to_string())
         );
         FileProvider::new(config, IndexBackend::Scan, label)
+    }
+
+    #[test]
+    fn name_masks_preserve_order_case_parent_matches_and_whitespace() {
+        let mut store = FileStore::new();
+        let root = store.push_root('C');
+        let parent = store.push_entry(root, "parent", 'C', true, 0, 0, 0, 0);
+        for name in [
+            "design-report.txt",
+            "DESIGN-REPORT.rs",
+            "design-报告.txt",
+            "other.txt",
+        ] {
+            store.push_entry(parent, name, 'C', false, 1, 0, 0, 0);
+        }
+        let accelerators = SearchAccelerators::build(&store);
+        for (text, prefix, needle) in [
+            ("report", " Design ", " PORT "),
+            ("parent report", "DESIGN", "port"),
+            ("", "design", "报告"),
+            ("", "design-报告", ""),
+            ("", "d", "e"),
+        ] {
+            let query = SearchQuery::plain(text)
+                .with_filter(Filter::NamePrefix(prefix.into()))
+                .with_filter(Filter::Name(needle.into()));
+            for cap in [1, usize::MAX] {
+                let expected = collect_candidates_linear(&store, &query, cap);
+                let (found, _) = collect_candidates_with_plan(&store, &accelerators, &query, cap);
+                assert_eq!(found, expected);
+            }
+        }
     }
 
     #[test]
