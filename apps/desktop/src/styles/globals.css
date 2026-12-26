@@ -229,3 +229,11 @@ button:focus-visible {
 .aura-result:enabled:hover { background:var(--lce-accent-soft) }
 .aura-detail { padding:14px; background:var(--lce-bg); border-radius:8px; margin-bottom:14px }
 .aura-detail h3 { font-size:18px; margin:6px 0 }
+
+.aura-toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:16px 0 10px }
+.aura-toolbar time { color:var(--lce-muted); font-variant-numeric:tabular-nums }
+.aura-toolbar button:first-child { color:var(--lce-accent); background:var(--lce-accent-soft) }
+.aura-toolbar button:disabled { opacity:.55 }
+.aura-guide { font-size:12px; line-height:1.6; color:var(--lce-muted); margin-bottom:16px }
+.aura-guide summary { cursor:pointer; list-style:none; color:var(--lce-fg) }
+.aura-guide p { margin-top:6px }
